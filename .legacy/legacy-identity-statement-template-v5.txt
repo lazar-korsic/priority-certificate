@@ -1,0 +1,5 @@
+I, Lazar Korsić (Lazar Korsic), identify myself as the person behind the GitHub account donaastor (account ID 45340801).
+
+I am the author of Convergence of sequences of subspace symmetrizations up to rotations, published on Zenodo on 20 November 2026 (https://doi.org/10.5281/zenodo.24390591), and the creator of the historical priority certificate concerning that paper.
+
+I attest that I made the historical manuscript upload associated with GitHub-signed commit 6be1ce28e7e6f004019e8465b372599c7f953acf, signed on 2 March 2025, and that the manuscript authenticated by Git blob 9044214c60fa0edf1c7216ec2f3c161c813f2372 is my historical mathematical work. This statement is a present-day self-identification and attestation, not a claim that the historical manuscript was an error-free completed written proof.

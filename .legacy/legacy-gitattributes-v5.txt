@@ -1,0 +1,11 @@
+# The signed Git objects and historical source must retain their exact bytes.
+github-date-certificate/commit.raw -text
+github-date-certificate/tree.raw -text
+github-date-certificate/manuscript.tex -text
+mathematical-certificate/published-paper.tex -text
+# Additional exact-byte evidence and archived documents.
+github-identity-certificate/commit.raw -text
+github-identity-certificate/tree.raw -text
+github-identity-certificate/identity.txt -text
+mathematical-certificate/published-paper.pdf -text
+.legacy/** -text

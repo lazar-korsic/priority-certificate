@@ -1,0 +1,10 @@
+# Preserve signed evidence, published sources and archived files byte-for-byte.
+manuscript-certificate/dated-manuscript/commit.raw -text
+manuscript-certificate/dated-manuscript/tree.raw -text
+manuscript-certificate/dated-manuscript/manuscript.tex -text
+manuscript-certificate/real-name-identity/commit.raw -text
+manuscript-certificate/real-name-identity/tree.raw -text
+manuscript-certificate/real-name-identity/declaration.txt -text
+mathematical-certificate/published-paper.tex -text
+mathematical-certificate/*.pdf -text
+.legacy/** -text

@@ -1,0 +1,1082 @@
+% todo:
+%	1. u topologiju dodaj da na totalno ogranicenom prostoru na familiji ekviuniformno neprekidnih funkcija tpt konv je isto sto i uniformna konvergencija; btw ovaj prostor ima istu onu sup normu i to je kompletan prostor
+%	2. u P2 ili P3 ubaci da ako g resava Lip:1 miove, onda onaj niz tezi (tpt) nekom Lip:1 mixeru
+%	3. izmeni stvari neke u P4 jer npr nece svaki kompakt imati jedinstvenu kompaktnu simetrizaciju (neki konteksti mogu nestati ako  umere 0)
+
+\documentclass{article}
+\usepackage{mathtools}
+\usepackage{fontspec}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{mdframed}
+\usepackage[paperheight=29.7cm,paperwidth=21cm,top=0.7cm,bottom=0.7cm,left=0.4cm,right=1.2cm,heightrounded]{geometry}
+%\usepackage{changepage}
+\usepackage{hanging}
+\setmainfont[
+	Path=/usr/local/share/fonts/ttf/lin_libertine/,
+	UprightFont=LinLibertine_Rah.ttf,
+	BoldFont=LinLibertine_RBah.ttf,
+	ItalicFont=LinLibertine_RIah.ttf,
+	BoldItalicFont=LinLibertine_RBIah.ttf
+]{Linux Libertine}
+%\defaultfontfeatures{Scale=2.0}
+\newcommand{\setN}{\ensuremath{\mathbb{N}}}
+\newcommand{\setZ}{\ensuremath{\mathbb{Z}}}
+\newcommand{\setQ}{\ensuremath{\mathbb{Q}}}
+\newcommand{\setR}{\ensuremath{\mathbb{R}}}
+\newcommand{\setC}{\ensuremath{\mathbb{C}}}
+\newcommand{\setS}{\ensuremath{\mathbb{S}}}
+\newcommand{\setD}{\ensuremath{\mathbb{D}}}
+\newcommand{\SO}[1]{\ensuremath{{\text{SO}(#1)}}}
+\newcommand{\orth}[1]{\ensuremath{{\text{O}(#1)}}}
+\newcommand{\powset}[1]{\ensuremath{\mathcal{P}\left(#1\right)}}
+\newcommand{\tms}{{\!\times\!\!}}
+\newcommand{\eqn}[1]{\begin{flalign*}#1 &&\end{flalign*}}
+\newcommand{\beqn}[1]{\begin{flalign*}&& #1\end{flalign*}}
+\newcommand{\innp}[1]{\left\langle #1 \right\rangle}
+\newcommand{\overbar}[1]{\mkern 1.5mu\overline{\mkern-1.5mu#1\mkern-1.5mu}\mkern 1.5mu}
+\newcommand{\Pt}{\textbf{Pt.} }
+\newcommand{\Ptn}[1]{\textbf{#1.} }
+\newcommand{\Def}{\textbf{Def.} }
+\newcommand{\Defn}[1]{\textbf{#1 \textit{ definition.}} }
+\newcommand{\Defu}{\textbf{\textit{definition.}} }
+\newcommand{\ptbl}{\hspace{18pt} \textbullet{} }
+\newcommand{\ptwh}{\hspace{18pt} \textopenbullet{} }
+\newcommand{\ptnum}[1]{\hspace{18pt} #1.}
+\newcommand{\vop}[1]{{\lor\!\! #1}}
+\newcommand{\phin}[1]{\lVert #1\rVert_\phi}
+\newcommand{\hai}[2]{\int^{\scriptscriptstyle #2}_{#1}}
+\newcommand{\conv}{\text{conv}}
+\newcommand{\cor}{\conv\;}
+\newcommand{\restr}[2]{{% we make the whole thing an ordinary symbol
+  \left.\kern-\nulldelimiterspace % automatically resize the bar with \right
+  #1 % the function
+  \vphantom{\big|} % pretend it's a little taller at normal size
+  \right|_{#2} % this is the delimiter
+  }}
+\newcounter{LPAF}
+\setcounter{LPAF}{0}
+\newenvironment{vlenv}{
+	\mdfsetup{
+		leftmargin=\ifnum\value{LPAF}=0\parindent\else2pt\fi,
+		innerleftmargin=5pt,
+		innerrightmargin=0pt,
+		innertopmargin=0pt,
+		innerbottommargin=0pt,
+		skipabove=0pt,
+		skipbelow=0pt,
+		linewidth=1pt,
+		linecolor=black,
+		topline=false,
+		rightline=false,
+		bottomline=false,
+	}
+	\addtocounter{LPAF}{1}
+	\begin{mdframed}%
+}{
+	\end{mdframed}%
+	\addtocounter{LPAF}{-1}
+}
+\thickmuskip2mu	% Reduce space between relations
+\medmuskip1mu	% Reduce space between operators
+\thinmuskip1mu	% Reduce space between symbols
+\begin{document}
+\sloppy
+{
+
+\fontsize{16pt}{20pt}\selectfont
+	\textbf{Topology}
+\vspace{8pt}
+\fontsize{12pt}{13pt}\selectfont
+\parindent1cm
+	
+	\ptwh Lip:$c$ means "Lipschitz continuous with Lipschitz constant $c$"
+	
+	\ptwh $X,Y$ and $K$ are topological spaces, $K$ a compact one
+	
+	\vspace{6pt}
+	
+	\Ptn{T1} A set $U\in X$ is open iff $(\forall x\in U)(\exists\text{ open }V)\;x\in V\subseteq U$.
+	
+	\vspace{6pt}
+	{\fontsize{14pt}{20pt}\selectfont
+	\parindent1.3cm
+	\textbf{Compactness}
+	\parindent1cm
+	\fontsize{12pt}{20pt}\selectfont}
+	\vspace{5pt}
+	
+	\hangindent2cm\hangafter1
+	\Defu A \textbf{compact set} in $X$ is a set $A\subseteq X$ such that every family $\mathcal{U}$ of open sets in $X$ which covers $A$ (an \textit{open cover}), i.e. $A\subseteq\bigcup\;\mathcal{U}$, has a finite subfamily $\mathcal{V}$ of $\mathcal{U}$ that also covers $K$.
+	
+	\hangindent2cm\hangafter1
+	\Ptn{T2} Existence of a right-total relation between topologies of $X$ and $Y$ whose every bi-total restriction covers compact $A\subseteq X$ iff it covers $B\subseteq Y$ implies the compactness of $B$ in $Y$.
+	
+	\hangindent2cm\hangafter1
+	\Ptn{T3} If $X$ and $Y$ induce the same subspace topology on $A\subseteq X\cap Y$ and $A$ is a compact set in $X$, then $A$ is a compact set in $Y$.
+	
+	\Defu A \textbf{compact space} is a topological space that is a compact set in itself.
+	
+	\hangindent2cm\hangafter1
+	\Defu A \textbf{compact} is either a compact space or a compact set (in some topological space) taken only with its subspace topology because its compactness is independent of the ambient topological space (by the previous point) and the ambient topological space is irrelevant in the context.
+	
+	\Ptn{T4} $f(K)$ is a compact for continuous $f$.
+	
+	\Ptn{T5} Closed subset of a compact is a compact.
+	
+	\Ptn{T6} Projection $X\tms K\to X$ is closed.
+	
+	\Ptn{T7} $A\tms B$ is a compact for compacts $A$ and $B$.
+	
+	\hangindent2cm\hangafter1
+	\Ptn{T8} If a nonempty family of nonempty closed subsets of a compact is downward directed by inclusion, then its intersection is nonempty.
+	
+	\vspace{6pt}
+	{\fontsize{14pt}{20pt}\selectfont
+	\parindent1.3cm
+	\textbf{Pseudometrics}
+	\parindent1cm
+	\fontsize{12pt}{20pt}\selectfont}
+	\vspace{5pt}
+	
+	\ptwh $B(x;r)=\{y\in X\;|\;d(x,y)<r\}$ $\;\;;\;\;$ $B[x;r]=\{y\in X\;|\;d(x,y)\leqslant r\}$ for a pseudometric space $(X,d)$ and $r\geqslant0$
+	
+	\ptwh $B(r)=B(0;r)$ $\;\;;\;\;$ $B[r]=B[0;r]$ in a seminormed space $X$ and $r\geqslant0$
+	
+	\vspace{6pt}
+	
+	\Defu Pseudometrics $d_1$ and $d_2$ on $X$ are:
+	
+	\ptwh \textbf{topologically equivalent} if $\text{Id}:(X,d_1)\to(X,d_2)$ and $\text{Id}:(X,d_2)\to(X,d_1)$ are continuous,
+	
+	\ptwh \textbf{uniform equivalent} if $\text{Id}:(X,d_1)\to(X,d_2)$ and $\text{Id}:(X,d_2)\to(X,d_1)$ are uniformly continuous,
+	
+	\ptwh \textbf{Cauchy equivalent} if the sets of Cauchy sequences in $(X,d_1)$ and $(X,d_2)$ are equal.
+	
+	\Ptn{T9} Uniform equivalence of pseudometrics implies both Cauchy and topological equivalence.
+	
+	%\hangindent2cm\hangafter1
+	%\Ptn{T10} In a totally bounded pseudometric space, there exists a "choice" function which maps each sequence to one of its Cauchy subsequences.
+	
+	\hangindent2cm\hangafter1
+	\Ptn{T10} There is a definable binary predicate $F$ such that for every sequence $a$ which is also a totally bounded pseudometric space:
+	
+	\ptnum{1} $F(a,b)$ implies that $b$ is a Cauchy subsequence of $a$
+	
+	\ptnum{2} there is unique $b$ such that $F(a,b)$ is true
+	
+	\Ptn{T11} A pseudometric space is:
+	
+	\ptbl sequentially compact if totally bounded and complete
+	
+	\ptbl compact if sequentially compact and separable
+	
+	\ptbl totally bounded, complete and sequentially compact if compact
+	
+	\hangindent2cm\hangafter1
+	\Ptn{T12} A continuous function between pseudometric spaces with compact domain is uniformly continuous.
+	
+	\Ptn{T13} $f(X)$ is totally bounded for a totally bounded pseudometric space $X$ and uniformly continuous $f$.
+	
+	\vspace{6pt}
+	{\fontsize{14pt}{20pt}\selectfont
+	\parindent1.3cm
+	\textbf{Reals}
+	\parindent1cm
+	\fontsize{12pt}{20pt}\selectfont}
+	\vspace{5pt}
+	
+	\Ptn{T14} In $\setR^n$ a set is compact iff it is closed and bounded.
+	
+	\Ptn{T15} A continuous function $K\to\setR$ reaches $\min$ and $\max$.
+	
+	\Defu $C(X)$ is the real vector space of all continuous functions $X\to\setR$;
+	
+	\ptwh $C[a,b]=C([a,b])$ for real numbers $a<b$
+	
+	\ptwh $C(X)/\rho=\{f\in C(X)\;|\;(\forall x,y\in X)\;x\rho y\Rightarrow f(x)=f(y)\}$ for an equivalence relation $\rho$ on $X$
+	
+	\Defu $f<g\hspace{4pt}\Leftrightarrow\hspace{4pt}f\leqslant g\,\land\,f\neq g$,\hspace{10pt}for $f,g\in C(X)$.
+	
+	\hangindent2cm\hangafter1
+	\Defu A mapping $f:V\to C(X)$, for a vector space $V$, is \textbf{[strictly] convex} if for all distinct $x,y\in V$ and postivie reals $\alpha,\beta$, $\alpha+\beta=1$ we have $f(\alpha x+\beta y)\leqslant\alpha f(x)+\beta f(y)$ [resp. $f(\alpha x+\beta y)<\alpha f(x)+\beta f(y)$].
+	
+	\Ptn{T16} $C(X/\rho)\to C(X)/\rho:f\mapsto f\circ [\cdot]_\rho$ is an isomorphism for an equivalence relation $\rho$ on $X$.
+	
+	\Ptn{T17} The norm $\lVert f\rVert=\max_{x\in K}|f(x)|$ on $C(K)$ makes it a Banach space;
+	
+	\ptbl $f\mapsto\min_{x\in K}f(x)$ and $f\mapsto\max_{x\in K}f(x)$ are Lip:$1$
+	
+	\ptbl $C(K)$ is separable if $K$ is a separable and copmact pseudometric space
+	
+	\ptbl \textit{slicing} $X\to C(K):x\mapsto\{k\mapsto f(x,k)\}$ is continuous iff $f:X\tms K\to\setR$ is continuous
+	
+	\ptbl $f\mapsto\phi\circ f$ is [uniformly] continuous on $C(K)$ for suchlike $\phi:\setR\to\setR$
+	
+	\Defn{T18} $\Delta(K)=\{f\in C(K^2)\;|\;(\forall x\in K)\;f(x,x)=0\}$;
+	
+	\ptbl it is a closed subspace of $C(K^2)$
+	
+	\Defn{T19} $\vop{f}:K^2\to\setR:(x,y)\mapsto f(x)-f(y)$ for $f:K\to\setR$;
+	
+	\ptbl $C(K)\to\Delta(K):f\mapsto\vop{f}$ is linear and Lip:$2$
+	
+	\ptwh $\vop{R}=\max_{f\in R}\vop{f}$ ($\max$ is pointwise) is in $\Delta(K)$ for compact $R\subseteq C(K)$
+	
+	\Defn{T20} $\mathcal{E}_\lambda=\{f:K\to\setR\;|\;\vop{f}\leqslant\lambda\}$ for $\lambda\in\Delta(K)$;
+	
+	\ptbl $\mathcal{E}_\lambda$ is a convex and closed subset of $C(K)$
+	
+	\ptbl $\mathcal{E}_\lambda\cap B[L]$ is totally bounded for $L\geqslant0$
+	
+	\ptbl pointwise convergence and the usual convergence are equivalent in $\mathcal{E}_\lambda$
+	
+	\ptbl $f\mapsto\phi\circ f$ maps $\mathcal{E}_\lambda$ to $\mathcal{E}_\kappa$ for uniformly continuous $\phi:\setR\to\setR$ and some $\kappa\in\Delta(K)$
+	
+	\ptbl $(\forall\varepsilon>0)(\exists\delta>0)$ such that $\overbar{\;\conv\{f\in\mathcal{E}_\lambda\;|\;f\geqslant0\,\land\,\lVert f\rVert\geqslant\varepsilon\}}\subseteq\{f\in\mathcal{E}_\lambda\;|\;f\geqslant0\,\land\,\lVert f\rVert\geqslant\delta\}$
+	
+	\Ptn{T21} For a normed vector space $V$, continuous and convex $\phi:V\to C(K)$, some $F\in C(K)$ and $R\subseteq\phi^{-1}(F)$:
+	
+	\ptbl $(\forall x\in\overbar{\;\conv R\;})\;\phi(x)\leqslant F$
+	
+	\ptbl $(\forall\varepsilon>0)(\exists\delta>0)(\forall x\in\overbar{\;\conv R\;})\;d(x,R)\geqslant\varepsilon\Rightarrow\lVert F-\phi(x)\rVert\geqslant\delta\;\;$ for strictly convex $\phi$ and compact $R$
+	
+\hangindent0cm\hangafter0}{
+\vspace{8pt}
+\fontsize{16pt}{20pt}\selectfont
+	\textbf{Compact groups}
+\vspace{8pt}
+\fontsize{12pt}{13pt}\selectfont
+\parindent1cm
+	
+	\ptwh $G$ is a compact group
+	
+	\ptwh $X$ is a topological space with $G$ acting (continuously) on it from the left
+	
+	\vspace{6pt}
+	
+	\Ptn{G1} The action of $G$ on $X$ is an open and closed mapping.
+	
+	\Defu $G$ acts linearly on $C(X)$ from the left by $(gf)(x)=f(g^{-1}x)$.
+	
+	%\Ptn{G2} $(U^c\cdot F^{-1})^c$ is open and $(U^c\cdot F^{-1})^c\cdot F\subseteq U$ for open $U\subseteq G$ and closed $F\subseteq U$.
+	
+	\vspace{6pt}
+	{\fontsize{14pt}{20pt}\selectfont
+	\parindent1.3cm
+	\textbf{Acting on a pseudometric space}
+	\parindent1cm
+	\fontsize{12pt}{20pt}\selectfont}
+	\vspace{5pt}
+	
+	\Defn{G2} A \textbf{solid} action of a group on a pseudometric space is one that is continuous and isometric;
+	
+	\ptbl the group acts solidly on every invariant subset
+	
+	\vspace{5pt}
+	
+	\ptwh here exclusively, $(X,d)$ is a pseudometric space and the action of $G$ is solid
+	
+	\vspace{6pt}
+	
+	\Ptn{G3} $d$ has the next properties:
+	
+	\ptbl $d(x,O)=d(Gx,O)$ for $x\in X$ and $O\in X/G$
+	
+	\ptbl it is a pseudometric [metric] on $X/G$ [if it is a metric on $X$]
+	
+	\ptbl $O+r$ is the union of orbits in $\{O\}+r$ for $O\in X/G$ and $r>0$
+	
+	\Defn{G4} $d^G:X^2\to\setR:(x,y)\mapsto d(Gx,Gy)$;
+	
+	\ptbl it is a pseudometric on $X$
+	
+	\ptbl coincides with $d$ on $X/G$
+	
+	\Ptn{G5} $X\to X/G:x\mapsto Gx$ is an open, closed and Lip:$1$ mapping and also:
+	
+	\ptbl sends Cauchy [convergent] sequences to alike sequences (the converse holds if $d=d^G$)
+	
+	\ptbl $X$ is totally bounded [compact] $\Leftrightarrow$ $X/G$ is totally bounded [compact]
+	
+	\ptbl $X$ is complete $\Leftarrow$ $X/G$ is complete
+	
+	\ptbl $X$ is separable $\Rightarrow$ $X/G$ is separable
+	
+	\Ptn{G6} $(X,d^G)$ is complete if $(X,d)$ is complete.
+	
+	\vspace{6pt}
+	{\fontsize{14pt}{20pt}\selectfont
+	\parindent1.3cm
+	\textbf{Acting on a compact}
+	\parindent1cm
+	\fontsize{12pt}{20pt}\selectfont}
+	\vspace{5pt}
+	
+	\ptwh $K$ takes the role of $X$, but is compact
+	
+	\vspace{6pt}
+	
+	\Ptn{G7} The action of $G$ on $C(K)$ is solid.
+	
+	%\Defn{G8} $\vop{O}=\max_{f\in O}\;\vop{f}$ for $O\in C(K)/G$;
+	
+	%\ptbl $C(K)/G\to\Delta(K):O\mapsto\vop{O}$ is Lip:$2$
+	
+	%\Ptn{G9} A Cauchy sequence in $C(K)/G$ is convergent if given a choice function on it.
+	
+	\Ptn{G8} $\overbar{\cor O}$ is a $G$-invariant subset of $\mathcal{E}_\vop{O}\cap B[L]$ for $O\in C(K)/G$, where $L=\lVert f\rVert$ for any $f\in O$;
+	
+	\ptbl $\overbar{\cor\mathcal{G}}\subseteq\overbar{\cor O}$ for $\mathcal{G}\in\overbar{\cor O}/G$
+	
+	\ptbl $H(\overbar{\cor\mathcal{G}},\overbar{\cor O})\leqslant d(\mathcal{G},O)$ for $O,\mathcal{G}\in C(K)/G$
+	
+	\Defn{G9} $f\in C(K)$ is \textbf{simple} in $C(K)$ if $Gf=\{f\}$;
+	
+	\ptbl $\overbar{\conv(Gf)}=\{f\}$ for simple $f$
+	
+\hangindent0cm\hangafter0}{
+\vspace{8pt}
+\fontsize{16pt}{20pt}\selectfont
+	\textbf{Integration theories}
+\vspace{8pt}
+\fontsize{12pt}{13pt}\selectfont
+\parindent1cm
+	
+	\ptwh $\;f\cdot g\;:\,X\to\setC:x\mapsto f(x)g(x)$ for $f,g:X\to\setC$
+	
+	\ptwh $f\tms g:X\tms Y\to\setC:(x,y)\mapsto f(x)g(y)$ for $f:X\to\setC$ and $g:Y\to\setC$
+	
+	\ptwh $\langle f,g\rangle=\int_X(f\cdot g)(x)dx$ for $f,g:X\to\setC$
+	
+	\vspace{6pt}
+	{\fontsize{14pt}{20pt}\selectfont
+	\parindent1.3cm
+	\textbf{Lebesgue integral\hspace{12pt}\fontsize{11pt}{20pt}\selectfont\textit{(on $\setR^n$)}}
+	\parindent1cm
+	\fontsize{12pt}{20pt}\selectfont}
+	\vspace{5pt}
+	
+	\ptwh $M=\{X\subseteq\setR^n\;|\;X\text{ is measurable and }|X|<\infty\}$
+	
+	\ptwh $M^c=\{X\subseteq\setR^n\;|\;X\text{ is measurable and }|X^c|<\infty\}$
+	
+	\vspace{6pt}
+	
+	\Defu An open [closed] \textbf{brick} is the Cartesian product of $n$ open [closed] bounded intervals in $\setR^n$.
+	
+	\Defu $\text{vol}(\!K)$ is the product of lengths of the factor intervals in a brick $K$.
+	
+	\Defn{L1} $|X|=\inf\{\sum_{i\geqslant1}\text{vol}(\!K_i)\;|\;X\subseteq\bigcup_{i\geqslant1}K_i,\;(\!K_i)_{i\geqslant1}\text{ are open bricks}\}$ is the \textbf{measure} of $X\subseteq\setR^n$;
+	
+	\ptbl it follows order: $|X|\leqslant|Y|$ for $X\subseteq Y\subseteq\setR^n$
+	
+	\ptbl it is subadditive: $|X\cup Y|\leqslant|X|+|Y|$ for $X,Y\subseteq\setR^n$
+	
+	\ptbl it is multiplicative: $|X\tms Y|=|X|\cdot|Y|$ for $X\subseteq\setR^n$ and $Y\subseteq\setR^m$
+	
+	\ptbl $|AX|=|\text{det}A|\cdot|X|$ for $X\subseteq\setR^n$ and an affine transform $A$ of $\setR^n$
+	
+	\ptbl $|K|=\text{vol}(\!K)$ for a brick $K$
+	
+	\ptbl $|U|>0$ for open $U\subseteq\setR^n$
+	
+	\hangindent2cm\hangafter1
+	\Ptn{L2} For an open set $U\subseteq\setR^n$ and a compact set $K\subseteq\setR^n$, $|K|>0$, there exists a countable family $\mathcal{K}$ of disjoint positively scaled and translated copies of $K$ such that $\bigcup\mathcal{K}\subseteq U$ and $|U\setminus\bigcup\mathcal{K}|=0$.
+	
+	\Defu A set $X\subseteq\setR^n$ is \textbf{regular} if $\inf\{|U\setminus F|\;|\;F\subseteq X\subseteq U\text{ and }F\text{ is closed and }U\text{ is open}\}=0$.
+	
+	\hangindent2cm\hangafter1
+	\Defn{L3} $\mathcal{B}(\setR^n)$ is the algebra generated by the topology (open sets) on $\setR^n$ or, equivalently, the family of all sets $X_0\subseteq\setR^n$ for which the sequence $X_{i+1}=\overbar{X_i}\setminus X_i,\forall i\geqslant0$ eventually drops to $\varnothing$.
+	
+	\Ptn{L4} There exist "choice" functions on $\mathcal{B}(\setR^n)$ which map a set $X$ from it to:
+	
+	\ptnum{1} a point in $X$ \hspace{48pt} 2. a dense sequence in $X$
+	
+	\ptnum{3} a nondecreasing sequence of compacts in $\setR^n$ whose union is $X$
+	
+	\hangindent2.2cm\hangafter1
+	\ptnum{4} a pair of sequences $(F_i)_{i\geqslant1}$ and $(U_i)_{i\geqslant1}$, $(F_i)_{i\geqslant1}$ being a nondecreasing sequence of closed sets in $\setR^n$ whose union is $X$ and $(U_i)_{i\geqslant1}$ being a nonincreasing sequence of open sets in $\setR^n$ whose intersection is $X$ such that $\underset{i\to\infty}{\lim}|U_i\setminus F_i|=0$
+	
+	\Ptn{L5} $\{X\subseteq\setR^n\;|\;(\forall M\subseteq\setR^n)\;|M|=|M\cap X|+|M\cap X^c|\}\;\;=\;\;\{X\subseteq\setR^n\;|\;X\text{ is regular}\}$ and:
+	
+	\ptwh \textit{\textbf{def.}} it is the family of \textbf{measurable sets}, $\mathcal{M}(\setR^n)$
+	
+	\ptbl if $(\forall\varepsilon>0)(\exists A,B\in\mathcal{M}(\setR^n))\;A\subseteq X\subseteq B\land|B-A|<\varepsilon$ and $X\subseteq\setR^n$, then $X\in\mathcal{M}(\setR^n)$
+	
+	\ptbl it is a superalgebra of $\mathcal{B}(\setR^n)$
+	
+	\ptbl countable union and intersection of sets in $\mathcal{B}(\setR^n)$ is in $\mathcal{M}(\setR^n)$
+	
+	\Ptn{L6} The Lebesgue measure is (finitely) additive on $\mathcal{M}(\setR^n)$ and $\sigma$-additive on $\mathcal{B}(\setR^n)$.
+	
+	\Ptn{L7} For $(A_i)_{i\geqslant1}$ in $\mathcal{B}(\setR^n)$ we have: $|\bigcup_{i\geqslant1}A_i|\leqslant\sum_{i\geqslant1}|A_i|$.
+	
+	\Ptn{L8} If for $(A_i)_{i\geqslant1}$ in $\mathcal{M}(\setR^n)$ there exists $(B_i)_{i\geqslant1}$ of disjoint sets in $\mathcal{B}(\setR^n)$, then $\sum_{i\geqslant1}|A_i|=|\bigcup_{i\geqslant1}A_i|$.
+	
+	\Defn{L9} $N(X,Y)=|X\triangle Y|$ is a $\overbar{\setR}$-pseudometric on $\mathcal{M}(\setR^n)$;
+	
+	\ptbl $N(AX,AY)=|\text{det}A|\cdot N(X,Y)$ for an affine transform $A$ of $\setR^n$
+	
+	\ptbl $N(X^c,Y^c)=N(X,Y)$
+	
+	\ptbl $N<\infty$ on $M$ and $M^c$
+	
+	\ptbl $\text{Aff}(\setR^n)$ acts continuously w.r.t. $N$ on $M$ and $M^c$
+	
+	\Defu $\text{hyp}f=\{(x,y)\in X\!\tms\;\setR\;|\;y\leqslant f(x)\}$ for $f:X\to\setR$ and $X\in\mathcal{M}(\setR^n)$.
+	
+	\Defu $\text{ph}f=\{(x,y)\in X\!\tms\;\setR\;|\;0\leqslant y\leqslant f(x)\}$ for $f:X\to\setR$ and $X\in\mathcal{M}(\setR^n)$.
+	
+	\Defn{L10} The $n$-\textbf{projection} of $X\subseteq\setR^n\tms\setR^m$ is $\pi_n(X):\setR^n\to\setR:x\mapsto|\{y\in\setR^m\;|\;(x,y)\in X\}|$;
+	
+	\ptbl for measurable $X$: $\text{ph}\pi_n(X)$ is measurable and $|\text{ph}\pi_n(X)|=|X|$
+	
+	\Defn{L11} $\mathcal{S}_\setR(X)=\{f:X\to\setR\;|\;\text{hyp}f\in\mathcal{M}(\setR^n\tms\setR)\}$ for $X\in\mathcal{M}(\setR^n)$;
+	
+	\ptbl it is a vector space over $\setR$
+	
+	\ptwh \textit{\textbf{def.}} $\mathcal{S}(X)$ is the linear closure of $\mathcal{S}_\setR(X)$ over $\setC$ - the set of \textbf{measurable functions} on $X$
+	
+	\ptbl $\text{Re}f,\text{Im}f\in\mathcal{S}_\setR(X)$ for $f\in\mathcal{S}(X)$
+	
+	\ptbl $C(X)\subseteq\mathcal{S}(X)$ for $X\in\mathcal{B}(\setR^n)$
+	
+	\ptbl $f\tms g$ and $f\cdot g$ are measurable for measurable $f$ and $g$
+	
+	\Defn{L12} $L^1(X)=\{f\in\mathcal{S}(X)\;|\;\lVert f\rVert_1<\infty\}$ for $X\in\mathcal{M}(\setR^n)$;
+	
+	\ptbl it is a complex vector space normed with the $L^1$ norm: $\lVert f\rVert_1=|\text{ph}|f||$
+	
+	\ptbl $f\tms g\in L^1(X\tms Y)$ for $f\in L^1(X)$ and $g\in L^1(Y)$
+	
+	\ptbl $\text{Aff}(\setR^n)$ acts linearly and continuously on $L^1(\setR^n)$
+	
+	\Defn{L13} $L^{\sup}(X)=\{f\in\mathcal{S}(X)\;|\;\lVert f\rVert_{\sup}<\infty\}$ for $X\in\mathcal{M}(\setR^n)$;
+	
+	\ptbl it is a complex Banach space normed with the ${\sup}$ norm: $\lVert f\rVert_{\sup}=\sup_{x\in X}|f(x)|$
+	
+	\ptbl $L^{\sup}(X)\subseteq L^1(X)$ and the $\text{Id}:L^{\sup}(X)\to L^1(X)$ is Lip:$|X|$ for $|X|<\infty$
+	
+	\ptbl $L^1(X)\to L^1(X):f\mapsto f\cdot g$ for $g\in L^{\sup}(X)$ is a linear operator with norm $\lVert g\rVert_{\sup}$
+	
+	\Defn{L14} The \textbf{Lebesgue integral} on $X\in\mathcal{M}(\setR^n)$ is the $\setC$-linear function on $L^1(X)$ defined by:
+	
+	\ptwh $\int_Xf(x)dx=|\text{ph}f|$ for $f\in L^1(X)$ nonnegative and real
+	
+	\ptbl it has norm $1$ on $L^1(X)$ and (for $|X|<\infty$) norm $|X|$ on $L^{\sup}(X)$
+	
+	\ptbl it follows order: $f\leqslant g$ implies $\int_Xf(x)dx\leqslant\int_Xg(x)dx$ for real $f,g\in L^1(X)$
+	
+	\ptbl $\int_{A^{-1}X}f(Ax)dx=|\text{det}A|\cdot\int_Xf(x)dx$ for $f\in L^1(X)$ and $A\in\text{Aff}(\setR^n)$
+	
+	\ptbl $x\mapsto\int_{\setR^m}f(x,y)dy$ is in $L^1(\setR^n)$ for $f\in L^1(\setR^n\tms\setR^m)$
+	
+	\ptbl $\int_{\setR^n}\int_{\setR^m}f(x,y)dydx=\int_{\setR^m}\int_{\setR^n}f(x,y)dxdy=\int_{\setR^n\tms\setR^m}f(x)dx$ for $f\in L^1(\setR^n\tms\setR^m)$
+	
+	\ptbl it coincides with the Riemann integral on Riemann integrable $L^1(\setR^n)$ functions
+	
+	\vspace{6pt}
+	{\fontsize{14pt}{20pt}\selectfont
+	\parindent1.3cm
+	\textbf{Haar integral\hspace{12pt}\fontsize{11pt}{20pt}\selectfont\textit{(on a compact group)}}
+	\parindent1cm
+	\fontsize{12pt}{20pt}\selectfont}
+	\vspace{5pt}
+	
+	\ptwh $G$ and $K$ are just like in the "Compact groups" section
+	
+	\vspace{6pt}
+	
+	\Ptn{H1} If $G$ acts transitively on $K$, then $(\forall\lambda\in\Delta(K))(\exists q\in(0,1))(\forall f\in E_\lambda)(\exists h\in E_\lambda)$ such that:
+	
+	\centerline{\hspace{2cm}$\underset{x\in K}{\min}f(x)+q\rho(f)\leqslant\underset{x\in K}{\min}\;h(x)\leqslant\underset{x\in K}{\max}\;h(x)\leqslant\underset{x\in K}{\max}f(x)-q\rho(f),$\hspace{12pt}where $\rho(f)=\underset{x\in K}{\max}f(x)-\underset{x\in K}{\min}f(x)$.}
+	
+	\hangindent2cm\hangafter1
+	\Defn{H2} The \textbf{Haar integral} of $f\in C(K)$ is the unique simple element of $\overbar{\conv(Gf)}$; if $G$ acts transitively on $K$, then it can also be defined as the value of the only constant function in $\overbar{\conv(Gf)}$;
+	
+	\ptbl it is identity on simple functions (including constants)
+	
+	\ptbl it is a linear transformation of $C(K)$ with norm $1$
+	
+	\ptbl it follows strict order: $f<g$ implies $\hai{K}{G}f(x)dx<\hai{K}{G}g(x)dx$
+	
+	\ptbl it is invariant under $G$: $\hai{K}{G}gf(x)dx=\hai{K}{G}f(x)dx$
+	
+	\ptbl it is invariant under inversion: $\hai{G}{G}f(x)dx=\hai{G}{G}f(x^{-1})dx$
+	
+	%\ptbl $\int_{K/G_2}(\int_{K/G_1}f(x)dx)(y)dy=\int_{K/G_1}(\int_{K/G_2}f(y)dy)(x)dx$ if actions of $G_1$ and $G_2$ on $K$ commute
+	
+	%\ptbl $\int_X(\int_{K/G}f(x,y)dy)(z)dx=(\int_{K/G}\int_Xf(x,y)dxdy)(z)$ for bounded $X\in\mathcal{M}(\setR^n)$, $z\in K$ and $f\in C(\overbar{X}\!\tms K)$
+	
+	\ptbl it commutes with the restriction to a closed $J\subseteq K/G$: $\hai{J}{G}\big(\restr{f}{J}\big)(x)dx=\big(\hai{K}{G}f(x)dx\big)\restr{}{J}$
+	
+\hangindent0cm\hangafter0}{
+\vspace{8pt}
+\fontsize{16pt}{20pt}\selectfont
+	\textbf{Fat sets}
+\vspace{8pt}
+\fontsize{12pt}{13pt}\selectfont
+\parindent1cm
+	
+	% F1-F9 can be places right after the Topology section
+	
+	\ptwh $G(r)=\{X\subseteq\setR^n\;|\;X\subseteq B(r)\}$ for $r>0$ $\;\;;\;\;$ $G=\bigcup_{r>0}G(r)$
+	
+	\ptwh $G^c(r)=\{X\subseteq\setR^n\;|\;X^c\subseteq B[r]\}$ for $r>0$ $\;\;;\;\;$ $G^c=\bigcup_{r>0}G^c(r)$
+	
+	\ptwh $P(r)=\{X\subseteq\setR^n\;|\;X\text{ is }r\text{-fat}\}$ for $r>0$ $\;\;;\;\;$ $P_R(r)=P(r)\cap G(\!\!R)$ $\;\;;\;\;$ $P^c_R(r)=P(r)\cap G^c(\!\!R)$
+	
+	\ptwh $E$ is a pseudometric space
+	
+	\vspace{6pt}
+	
+	\Defn{F1} $X+r$ for $X\subseteq E$ and $r>0$ is $\{x\in E\;|\;d(x,X)<r\}$ or, equivalently, $\bigcup_{x\in X}B(x;r)$;
+	
+	\ptbl $\bigcup$ and $+r$ commute: $(\bigcup\mathcal{F})+r=\bigcup_{X\in\mathcal{F}}(X+r)$ for $\mathcal{F}\subseteq\powset{\!\!E}$ and $r>0$
+	
+	\ptbl $X+r=\overbar{X}+r$
+	
+	\Defn{F2} $X-r$ for $X\subseteq E$ and $r>0$ is $X-r=(X^c+r)^c$ or, equivalently, $\{x\in E\;|\;B(x;r)\subseteq X\}$;
+	
+	\ptbl $\bigcap$ and $-r$ commute: $(\bigcap\mathcal{F})-r=\bigcap_{X\in\mathcal{F}}(X-r)$ for $\mathcal{F}\subseteq\powset{\!\!E}$ and $r>0$
+	
+	\ptbl $X-r=\text{int}(X)-r$
+	
+	\Defn{F3} $X+r$ and $X-r$ for $X\subseteq E$ expand to all $r\in\setR$ by $X-r=X+(-r)$ and $X+0=X$;
+	
+	\ptwh \textit{\textbf{def.}} $X+a+b=(X+a)+b$ for $a,b\in\setR$
+	
+	\ptbl $X^c+a=(X-a)^c$ for all $a\in\setR$
+	
+	\ptbl $X+a+b\subseteq X+(a+b)$ for $a,b\geqslant0$ \textit{(equality holds if $E$ is a Euclidean space)}
+	
+	\ptbl $X+a+b\supseteq X+(a+b)$ for $a,b\leqslant0$ \textit{(equality holds if $E$ is a Euclidean space)}
+	
+	\ptbl $X+a\subseteq Y+b$ for $X\subseteq Y$ and $a\leqslant b$
+	
+	\ptbl $X+a-a\subseteq Y+b-b$ for $X\subseteq Y$ and $a\leqslant0\leqslant b$ \textit{(holds true for all $a\leqslant b$ if $E$ is a Euclidean space)}
+	
+	\ptbl $\bigcup_{r<R}(X+r)\subseteq\text{int}(X+R)$ for all $R\in\setR$ \textit{(equality holds if $R\geqslant0$ or $E$ is a Euclidean space)}
+	
+	\ptbl $\bigcap_{r>R}(X+r)\supseteq\overbar{X+R}$ for all $R\in\setR$ \textit{(equality holds if $R\leqslant0$ or $E$ is a Euclidean space)}
+	
+	\ptbl $+r$ commutes with the action of $\text{Iso}(E)$ for all $r\in\setR$
+	
+	\Defn{F4} $X\subseteq E$ is an \textbf{$r$-fat} set for $r>0$ if either one of equivalent conditions is satisfied:
+	
+	\ptnum{1} $(\forall x\in X)(\exists y\in X)\;x\in B(y;r)\subseteq X$
+	
+	\ptnum{2} $(\exists Y\subseteq E)\;X=Y+r$
+	
+	\ptnum{3} $X=X-r+r$
+	
+	\Ptn{F5} If $X\in P(r)$ for all $r\in(0,R)$, then $X\subseteq\overbar{X-R+R}$.
+	
+	\hangindent2cm\hangafter1
+	\Ptn{F6} If $F:\setR_{>0}\to\powset{\setR^n}$ satisfies $F(a+b)=F(a)+b$ for all $a,b>0$, then it can be extended to $\setR_{\geqslant0}$ such that $F(0)=\bigcap_{r>0}F(r)=\bigcap_{r>0}(F(r)-r)$ and $F(0)+r=F(r)$ for all $r>0$.
+	
+	\Defn{F7} $H(X,Y)=\inf\{r>0\;|\;X\subseteq Y+r\text{ and }Y\subseteq X+r\}$ for $X,Y\subseteq E$ is a $\overbar{\setR}$-pseudometric on $\powset{\!\!E}$;
+	
+	\ptbl $H(X,Y)=H(\overbar{X},\overbar{Y})$
+	
+	\ptbl $H(X,Y)=0$ iff $\overbar{X}=\overbar{Y}$
+	
+	\ptbl $H(\bigcup\mathcal{A},\bigcup\mathcal{B})\leqslant\sup\{H(\!A,B)\;|\;A\sim B\}$ for $\mathcal{A},\mathcal{B}\subseteq\powset{\!\!E}$ and a bi-total relation $\sim$ on $\mathcal{A}\tms\mathcal{B}$
+	
+	\ptbl $H$ is invariant under $\text{Iso}(\!\!E)$
+	
+	\ptbl $H(X,Y)=\min\{r\geqslant0\;|\;X\subseteq\overbar{Y+r}\text{ and }Y\subseteq\overbar{X+r}\}$ \textit{if $E$ is a Euclidean space}
+	
+	\ptbl $H(X+r,Y+r)\leqslant H(X,Y)$ for $r>0$ \textit{if $E$ is a Euclidean space}
+	
+	\Ptn{F8} $H$ is complete on $P(r)$.
+	
+	%\Ptn{F9} $E\mapsto\bigcup E$ is a choice function on equivalence classes of the metric identification of $H$ on $P(r)$ for $r>0$.
+	
+	\Ptn{F9} For the spaces $P_R(r)$ and $P^c_R(r)$:
+	
+	\ptbl $H$ and $N$ are uniform equivalent on them, \textit{\textbf{defining}} a single topology on each of them
+	
+	\ptbl they are complete, totally bounded, separable and compact
+	
+	\ptbl $\orth{n}$ acts solidly on them w.r.t. both $H$ and $N$
+	
+	\Ptn{F10} $X\mapsto X+r$ defines continuous mappings $P_R(a)\to P_{R+r}(a+r)$ and $P^c_R(a)\to P^c_{R-r}(a+r)$ for $r>0$.
+	
+	%\Ptn{F11} $P(r)\cap G=P(r)\cap M$ for $r>0$.
+	
+	%\Ptn{F13} $X\mapsto X+r$ maps $M^c$ to $G^c$ for $r>0$.
+	
+\hangindent0cm\hangafter0}{
+\vspace{8pt}
+\fontsize{16pt}{20pt}\selectfont
+	\textbf{Miscellaneous}
+\vspace{8pt}
+\fontsize{12pt}{13pt}\selectfont
+\parindent1cm
+	
+	%\Ptn{M1} For finitely many real vectors $a_i$ and $b_j$ and reals $\alpha_i$ and $\beta_j$ with nonzero $\alpha=\sum_i\alpha_i$ and $\beta=\sum_j\beta_j$:
+	
+	%\centerline{\hspace{2cm}$\underset{i}{\sum}\alpha_i a_i+\underset{j}{\sum}\beta_j b_j=\underset{i,j}{\sum}\frac{\alpha_i\beta_j}{\alpha\beta}(\alpha a_i+\beta b_j)$;}
+	
+	%\parindent2cm
+	
+	%the sum on the right is convex if the sums on the left are convex.
+	
+	%\parindent1cm
+	
+	\hangindent2cm\hangafter1
+	\Ptn{M1} For $X,Y\in\mathcal{M}(\setR^n)$, $r>0$ and $w:\setR^n\to\setR$ such that $|X|=|Y|$, $B(r)\subseteq Y\subseteq B[r]$ and $\lVert x\rVert\leqslant\lVert y\rVert\;\Rightarrow\;w(x)\leqslant w(y)$ for all $x,y\in\setR^n$, we have: $\int_Yw(x)dx\leqslant\int_{X}w(x)dx$.
+	
+	\Defn{M2} The \textbf{convolution} of $f,g\in L^1(\setR^n)$ is $(f*g)(x)=\int_{\setR^n}f(t)g(x-t)dt$;
+	
+	\ptbl it is a commutative, associative, bilinear and continuous operator on $L^1(\setR^n)$
+	
+	\ptbl $\int_{\setR^n}(f*g)(x)dx=\int_{\setR^n}f(x)dx\cdot\int_{\setR^n}g(x)dx$
+	
+	\ptbl $\lVert f*g\rVert_1\leqslant\lVert f\rVert_1\cdot\lVert g\rVert_1$
+	
+	\hangindent2cm\hangafter1
+	\Ptn{M3} For every $f\in L^1(\setR^n)$ and $\varepsilon>0$ there exists $\delta>0$ such that $\lVert f*g-f\rVert_1\leqslant\varepsilon$ whenever for $g\in L^1(\setR^n)$ we have $|1-\int_{\setR^n}g(x)dg|\leqslant\delta$ and $\int_{B(\delta)^c}|g(x)|dx\leqslant\delta$.
+	
+	\Defn{M4} The \textbf{Fourier transform} of $f\in L^1(\setR^n)$ is $\widehat{f}:\setR^n\to\setC:\xi\mapsto\int_{\setR^n}f(x)e^{-i\xi\cdot x}dx$;
+	
+	\ptbl it is an injective linear transform $L^1(\setR^n)\to L^{\sup}(\setR^n)$ of norm 1
+	
+	\ptbl $\widehat{f*g}=\widehat{f}\cdot\widehat{g}\;\;$ and $\;\langle\widehat{f},g\rangle=\langle f,\widehat{g}\rangle$ for $f,g\in L^1(\setR^n)$
+	
+	\ptbl a sequence $(f_i)_{i\geqslant1}$ in a sequentially compact $K\subseteq L^1(\setR^n)$ converges if $(\widehat{f_i})_{i\geqslant1}$ converges pointwise
+	
+	\ptbl $\widehat{gf}=g\widehat{f}$ for every $f\in L^1(\setR^n)$ and $g\in\orth{n}$
+	
+	\ptbl an arbitrary $f\in L^1(\setR^n)$ is spherically symmetric iff so is $\widehat{f}$
+	
+\hangindent0cm\hangafter0}{
+\vspace{8pt}
+\fontsize{16pt}{20pt}\selectfont
+	\textbf{The theorem}
+\vspace{8pt}
+\fontsize{12pt}{13pt}\selectfont
+\parindent1cm
+	
+	\ptwh $G$ and $K$ are just like in the "Compact groups" section
+	
+	%\ptwh $\phi:\setR\to\setR$ is strictly convex and even
+	
+	\vspace{6pt}
+	
+	%\Defn{P1} $f^\phi=\int_K\phi(f(x))dx$ for $f\in C(K)$ and continuous $\phi:\setR\to\setR$;
+	
+	%\ptbl $f\mapsto f^\phi$ is a continuous transform of $C(K)$
+	
+	%\ptbl $f\mapsto f^\phi$ is [strictly] convex for [strictly] convex $\phi$
+	
+	%\ptwh $\textit{\textbf{def.}}$ $O^\phi=f^\phi$ for $O\in C(K)/G$ and any $f\in O$
+	
+	%\ptbl $O\mapsto O^\phi$ is a continuous mapping $C(K)/G\to C(K)$
+	
+	%\Ptn{P2} $(\forall\varepsilon>0)(\exists\delta>0)(\forall\mathcal{G}\in\overbar{\cor O}/G)\;\;d(O,\mathcal{G})\geqslant\varepsilon\Rightarrow\lVert O^\phi-\mathcal{G}^\phi\rVert\geqslant\delta$ for $O\in C(K)/G$.
+	
+	%\Ptn{P3} A sequence $(O_i)_{i\geqslant0}$ in $C(K)/G$ such that $O_{i+1}\in\overbar{\cor O_i}/G,\forall i\geqslant0$ is Cauchy.
+	
+	\Ptn{P1} A sequence $(f_i)_{i\geqslant0}$ in $C(K)$, where $f_{i+1}\in\overbar{\conv(Gf_i)}$ for every $i\geqslant0$, is convergent w.r.t. $d^G$.
+	
+	\hangindent2cm\hangafter1
+	\Defn{P2} A $G$-\textbf{mixer} on $K$ is a continuous transform $\mu:C(K)\to C(K)$ such that $\mu\!f\in\overbar{\cor(Gf)}$ for every $f\in C(K)$;
+	
+	\ptbl composition of finitely many $G$-mixers on $K$ is a $G$-mixer on $K$
+	
+	\ptbl Haar integral is a Lip:$1$ $G$-mixer on $K$
+	
+	\ptwh a mixer $\mu$ is \textbf{strict} if $\mu f\not\in Gf$ for every nonsimple $f\in C(K)$
+	
+	\ptbl the sequence $(\mu^n)_{n\geqslant1}$ converges pointwise to $\hai{K}{G}$ for every strict $G$-mixer $\mu$ on $K$
+	
+	\hangindent2cm\hangafter1
+	\ptwh $\mu^F$ is a $G$-mixer on $K\tms F$ defined by $(\mu^Ff)_y=\mu(f_y)$ for every $y\in F$, where $\mu$ is a $G$-mixer on $K$, $f_y(x)=f(x,y)$, $F$ is compact and $G$ acts on $K\tms F$ by $g(x,y)=(gx,y)$
+	
+	\hangindent2cm\hangafter1
+	\Defn{P3} A sequence $(g_n)_{n\geqslant1}$ \textbf{solves} a sequence $(\mu_n)_{n\geqslant1}$ of $G$-mixers on $K$ if for every $m\geqslant1$ the sequence $(g_n\mu_n\ldots\mu_m)_{n\geqslant m}$ converges pointwise;
+	
+	\hangindent2cm\hangafter1
+	\ptbl if a sequence in $G$ solves a sequence $(\mu_n)_{n\geqslant1}$ of $G$-mixers on $K$, then it also solves the sequence $(\mu^F_n)_{n\geqslant1}$ for every compact $F$
+	
+	\hangindent2cm\hangafter1
+	\ptbl for separable $G$ and $C(K)$ a mapping exists which maps each sequence of Lip:$1$ $G$-mixers of $K$ to a sequence in $G$ that solves it
+	
+	%\hangindent2cm\hangafter1
+	%\Ptn{P3} For separable $C(K)$ a mapping exists which maps each Lip:$1$ transform $\mu$ of $C(K)$ such that $\mu f\in\overbar{\conv(Gf)}$ for every $f\in C(K)$ to a nonempty and closed $H\subseteq G$ such that for every $g\in H$ and $f\in C(K)$ the sequence $(g^n\mu^nf)_{n\geqslant1}$ is convergent for every $f\in C(K)$.
+	
+	%\hangindent2cm\hangafter1
+	%\Ptn{P3} If a Lip:$1$ transform $\mu$ of $C(K)$ is such that $\mu f\in\overbar{\conv(Gf)}$ for every $f\in C(K)$ and $\mu f\not\in Gf$ if $f$ isn't simple, then for every $f\in C(K)$ the sequence $(\mu^n f)_{n\geqslant1}$ converges to $\int_{K/G}f(x)dx$.
+	
+	%\hangindent2cm\hangafter1
+	%\Ptn{P4} If for a sequence $(\mu_n)_{n\geqslant1}$ of $G$-mixers on $K$ and a sequence $(g_n)_{n\geqslant 1}$ in $G$ we have that the sequence $(g_n\mu_n\ldots\mu_mf)_{n\geqslant m}$ converges in $C(K)$ for every $f\in C(K)$ and $m\geqslant1$, then for every for every compact $F$, $f\in C(K\tms F)$ and $m\geqslant1$ we have that the sequence 
+	
+	%\vspace{5pt}
+	
+	%\ptwh we now substitute $G$ and $K$ with $\orth{n}$ and $\setS^n=\{x\in\setR^n\;|\;|x|=1\}$
+	
+	%\vspace{6pt}
+	
+	%\vspace{5pt}
+	
+	\hangindent2cm\hangafter1
+	\Defn{P4} An $L$-\textbf{symmetrization} of $X\in M$ for a linear subspace $L\leqslant\setR^n$ is a set $Y\subseteq\setR^n$ such that for every $c\in L^\perp$, when restricting the context to $c+L$: $Y$ is empty if $X$ is empty, $X$ and $Y$ have the same ($m$-dimensional) measure and $\text{int}Y$ and $\overbar{Y}$ are balls with the same radius (possibly infinite);
+	
+	\parindent2cm
+	
+	\hangindent3cm\hangafter1
+	\ptwh $S_LX$ is an arbitrary $L$-symmetrization of $X$ that is unchanged for the period for which the set $X$ is used in the context
+	
+	\ptbl $S_LX$ is measurable and $|S_LX|=|X|$
+	
+	%\ptbl any two $L$-symmetrizations of $X$ are at $H$, $H^c$ and $N$ distance $0$ from each other
+	
+	\ptbl $|S_LX\setminus S_LY|\leqslant|X\setminus Y|$ and particularly $N(S_LX,S_LY)\leqslant N(X,Y)$
+	
+	%\ptbl every open [compact] set in $\setR^n$ has a unique open [compact] $L$-symmetrization
+	
+	%\ptwh $S^*_LX$ is the $L$-symmetrization from the previous point
+	
+	%\ptbl $S_LX+r$ and $S_LX-r$ depend only on $X,L$ and $r$ and not on the choice of $S_LX$
+	
+	\ptbl $S_LX+r\subseteq S_L(X+r)$ and $S_LX-r\supseteq S_L(X-r)$
+	
+	\parindent1cm
+	
+	%\vspace{6pt}
+	
+	\Defu $\Sigma L$ is the maximal subgroup of $\orth{n}$ that fixes every point of $L^\perp$ for a linear subspace $L$ of $\setR^n$.
+	
+	\Defu $H^c(X,Y)=H(X^c,Y^c)$ for $X,Y\subseteq\setR^n$.
+	
+	\vspace{8pt}
+	
+	\hangindent2cm\hangafter1
+	\textbf{Theorem 1.} For every sequence $(L_i)_{i\geqslant1}$ of linear subspaces of $\setR^n$ there is a sequence $(g_i)_{i\geqslant1}$ in $\SO{n}$ such that for every $j\geqslant1$ the sequence $(g_iS_{L_i}\ldots S_{L_j})_{i\geqslant j}$ converges pointwise w.r.t. $N$, $H^c$ and, when restricted to bounded sets, w.r.t. $H$.
+	
+	\hangindent2cm\hangafter1
+	\textbf{Lemma 1.} If linear subspaces $L_1,\ldots,L_m$ of $\setR^n$ span $\setR^n$ then $|\partial S_{L_m}\ldots S_{L_1}X|=0$ for every $X\in M$.
+	
+	\hangindent2cm\hangafter1
+	\textbf{Theorem 2.} If $(L_i)_{i\geqslant1}$ is a sequence of linear subspaces of $\setR^n$ such that the sequence $(\hai{\setS^n}{\Sigma L_i}\ldots\hai{\setS^n}{\Sigma L_1})_{i\geqslant1}$ converges pointwise to $\hai{\setS^n}{\orth{n}}$, then the sequence $(S_{L_i}\ldots S_{L_1})_{i\geqslant1}$ converges pointwise to same balls w.r.t. $N$, $H^c$ and, when restricted to bounded sets, w.r.t. $H$.
+	
+	%\hangindent2cm\hangafter1
+	%\textbf{Auxiliary 1.} If $(L_i)_{i\geqslant1}$ is a periodic sequence of linear subspaces of $\setR^n$ with positive dimensions such that the group generated by $\bigcup_{i\geqslant1}\Sigma_{L_i}$ acts transitively on $\setS^n$, then every sequence $f_0\in C(K)$, $f_i=\int_{\setS^n/\Sigma_{L_i}}f_{i-1}(x)dx$ converges to $\int_{\setS^n/\orth{n}}f_0(x)dx$.
+	
+	%\textbf{Corollary.} The balls have the minimal perimeter among all sets in $\mathcal{M}(\setR^n)$ of fixed volume.
+	
+\hangindent0cm\hangafter0}\clearpage{
+\fontsize{16pt}{20pt}\selectfont
+	\textbf{Proofs}
+\vspace{8pt}
+\fontsize{10pt}{10.8pt}\selectfont
+\parindent0.8cm
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{T1} $(\Rightarrow)$ is trivial; $(\Leftarrow)$ follows from $U=\bigcup\{V\subseteq U\;|\;V\text{ is open}\}$ which follows from the hypothesis.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{T2} Let $R$ be one such relation and let $\mathcal{U}$ be a family of open sets in $Y$ which covers $B$. $R$ is bi-total on $R^{-1}[\mathcal{U}]\tms\;\mathcal{U}$, so $R^{-1}[\mathcal{U}]$ covers $A$. Since $A$ is compact, there exists a finite subcover $\mathcal{V}\subseteq R^{-1}[\mathcal{U}]$ of $A$. $R$ is left-total on $\mathcal{V}\tms\;\mathcal{U}$ so by finite choice it can be restricted to a function $f:\mathcal{V}\to\mathcal{U}$. $R$ coincides with $f$ on $\mathcal{V}\tms f[\mathcal{V}]$ and is bi-total (even bijective) here so $f[\mathcal{V}]$ covers $B$. $f[\mathcal{V}]$ is finite since $\mathcal{V}$ is finite and $f[\mathcal{V}]\subseteq\mathcal{U}$ trivially holds.
+	
+	\Ptn{T3} Apply T2 on the relation $U\sim V\;\Leftrightarrow\;\;U\cap K=V\cap K$ and $A=B=K$.
+	
+	\Ptn{T4} For $f:X\to Y$ apply T2 on the relation $U\sim V\;\Leftrightarrow\;\;U=f^{-1}(V)$, $A=K$ and $B=f(K)$.
+	
+	\Ptn{T5} Let $X$ be a compact and $Y\subseteq X$ closed. Apply T2 to the relation $U\sim V\;\Leftrightarrow\;\;U=V\cup(X\setminus Y)$.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{T6} Let $F\subseteq X\tms K$ be closed and $\pi:X\tms K\to X$ the projection. By T1 it is enough to find an open set between $\pi(F)^c$ and any $y\in \pi(F)^c$. $F^c$, being open, is the union of some family $\mathcal{B}$ of basic open sets in $X\tms K$. $\pi^{-1}(y)\subseteq F^c$, being compact as it's homeomorphic to $K$, is covered by a finite subfamily $\{A_i\tms B_i\}\subseteq\mathcal{B}$; for every $i$ we can assume that $A_i\tms B_i$ intersets $\pi^{-1}(y)$ so that $y\in A_i$. Now we have $y\in\bigcap A_i\;\Rightarrow\;\pi^{-1}(y)\subseteq\pi^{-1}(\bigcap A_i)\subseteq\bigcup\{A_i\tms B_i\}\subseteq F^c\;\Rightarrow\;\pi^{-1}(\bigcap A_i)\cap F=\varnothing\;\Rightarrow\;\pi^{-1}(\bigcap A_i)\cap \pi^{-1}(\pi(F))=\varnothing$ $\;\Rightarrow\;(\bigcap A_i)\cap \pi(F)=\varnothing\;\Rightarrow\;y\in\bigcap A_i\subseteq \pi(F)^c$.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{T7} Let $\pi:A\tms B\to A$ be the projection on $A$, $\;\mathcal{U}$ a family of open sets in $A\tms B$ which covers $A\tms B$, $\mathcal{F}$ the family of all finite subsets of $\;\mathcal{U}$ and $f$ a function on $\mathcal{F}$ defined by $f(C)=\pi((\bigcup C)^c)^c$. By T6, the codomain of $f$ is the topology of $A$. For every $x\in A$, the set $\pi^{-1}(x)=\{x\}\tms B$ is compact as it's homeomorphic to $B$ so it is covered by some $C\in\mathcal{F}$, implying that $x\in f(C)$. We conclude that $f(\mathcal{F})$ covers $A$, then by its compactness there exists a finite $\mathcal{V}\subseteq f(\mathcal{F})$ which covers $A$. Now by finite choice, $f^{-1}$ on $\mathcal{V}$ can be restricted to a function $g:\mathcal{V}\to\mathcal{F}$. The union of the range of $g$ is a finite subfamily of $\;\mathcal{U}$ which covers $A\tms B$.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{T8} Let $\mathcal{F}$ be such family of subsets of a compact $K$. From downward directedness by inclusion of $\mathcal{F}$ we know that the intersection of any finite subfamily of $\mathcal{F}$ is nonempty, thus the complements from any finite subfamily of $\mathcal{F}$ don't cover $K$ and by its compactness, the complements from the whole $\mathcal{F}$ don't cover $K$, i.e. $\bigcap\mathcal{F}\neq\varnothing$.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{T9} Topological equivalence is a trivial implication since uniform continuity implies continuity. Now let $(a_n)_{n\geqslant1}$ be a Cauchy sequence in $(X,d_1)$ and $\varepsilon>0$. There exists a $\delta>0$ such that $d_1\leqslant\delta$ implies $d_2\leqslant\varepsilon$. Next, there is some $n_0\in\setN$ such that for all $i,j\geqslant n_0$: $d_1(a_i,a_j)\leqslant\delta$ and, as its implication, $d_2(a_i,a_j)\leqslant\varepsilon$. Therefore $(a_n)_{n\geqslant1}$ is Cauchy in $(X,d_2)$ too. Analogously, $(a_n)_{n\geqslant1}$ being Cauchy in $(X,d_2)$ implies it's Cauchy in $(X,d_1)$.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{T10} Let $a$ be as in the statement. A distance function on $\setN$ (the domain of $a$) is induced by $a$, making $\setN$ a totally bounded pseudometric space. \textbf{Claim}: For every infinite $S\subseteq\setN$ and $r>0$ there exists $n\in S$ such that $S\cap B(n;r)$ is infinite. $S$ itself is totally bounded and can be covered by finitely many balls of radius $r$ (internally) so at least one of them is infinite: the claim is \textbf{proven}. Let $i_0\in\setN$ be the lowest number such that $B(i_0;1)$ is infinite and for every $n\geqslant0$ let $i_{n+1}$ be the lowest number greater than $i_n$ such that $B(i_n;2^{-n})\cap B(i_{n+1};2^{-(n+1)})$ is infinite. Existence of this sequence is established by the claim (applied to $r=2^{-(n+1)}$ and $S=\{j\in B(i_n;2^{-n})\;|\;j>i_n\}$), while its uniqueness comes from picking the lowest numbers always. The sequence $b_n=a_{i_n}$ is Cauchy because $d(b_n,b_{n+1})=d(i_n,i_{n+1})\leqslant2^{-n}+2^{-(n+1)}$ holds for all $n\geqslant0$ and $\sum_{n\geqslant0}2^{-n}+2^{-(n+1)}=3<\infty$.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{T11} The \textbf{first claim} follows directly from T10. Now let $X$ be the space. For the \textbf{second claim} let $\;\mathcal{U}$ be an open cover of $X$ and $s:\setN\to X$ a dense sequence in $X$. For every $x\in X$ let the scope of $x$ be the greatest real $\rho(x)\leqslant1$ such that the ball $B(x;\rho(x))$ is a subset of a single set from $\;\mathcal{U}$. The scope is a positive and continuous (Lip:$1$) function on $X$, so the image $\rho(s(\setN))$ is dense in $\rho(X)$. Let's assume $\inf\rho(X)=0$. Then $\inf\rho(s(\setN))=0$ too. Let $a_n$, for $n\geqslant0$, be the first element in $s$ such that $\rho(a_n)\leqslant\frac{1}{2^n}$. By the continuity of $\rho$, a limit of $(a_n)_{n\geqslant0}$ must have scope $0$ which is impossible. We conclude our assumption was false, i.e. $r:=\inf\rho(X)>0$. $X$ is covered by finitely many balls of radius $r$ and each of them is a subset of some set from $\;\mathcal{U}$. These sets constitute a finite subfamily of $\;\mathcal{U}$ which still covers $X$. Now the \textbf{third claim}: If $X$ wasn't totally bounded then for some $r>0$ the family $\{B(x;r)\;|\;x\in X\}$ would be an open cover of $X$ with no finite subcovers. If $X$ wasn't complete then for any $x\not\in X$ from the completion of $X$ the family $\{B[x;\frac{1}{2^n}]^c\;|\;n\geqslant0\}$ would be an open cover of $X$ with no finite subcovers. Now from the first claim it follows that $X$ is sequentially compact.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{T13} Let $r>0$ be arbitrary. $f$ is uniformly continuous, so there exists some $\varepsilon>0$ such that $d(x,y)\leqslant\varepsilon$ for $x,y\in X$ implies $d(f(x),f(y))\leqslant r$. $X$ is totally bounded so there exists a finite $K\subseteq X$ such that $K+\varepsilon=X$. We have $f(X)=f(K+\varepsilon)\subseteq f(K)+r$.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{T14} Forward direction follows from T11.3, the fact that complete subsets are closed and the fact that totally bounded sets are bounded. Backward direction: such set is a closed subset of some closed brick and, by T7, closed bricks are compact if closed finite intervals in $\setR$ are compact which they are by T11.1 and T11.2.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{T15} Follows immediately from T4 and T14.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{T12} Let $f:(X,d_X)\to(Y,d_Y)$ be such function. The function $g:X^2\to\setR:(x,y)\mapsto d_Y(f(x),f(y))$ is continuous as compositions and products of continuous functions are. For every $\varepsilon>0$ the set $g^{-1}([\varepsilon,\infty))$ is closed in $X^2$, so compact by T5 and $d_X$ reaches the minimum, $\delta$, on it by T15, which is positive because indistinguishability of points is preserved under continuous mappings. We get that $d_X(x,y)<\delta$ implies $d_Y(f(x),f(y))<\varepsilon$ for all $x,y\in X$ therefore $f$ is uniformly continuous.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{T16} Linearity, injectivity and being isometry are obvious while the nonobvious properties are well-definedness and surjectivity. The mapping is bijective if we ignore topologies. We shall show that in a pair of functions $(f,f\circ[\cdot]_\rho)$ one is contiuous if so is the other. Indeed, for any open $U\in\setR$, $(f\circ[\cdot]_\rho)^{-1}(U)$ is the union of the classes in $f^{-1}(U)$ so one is open iff so is the other.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{T17} The main statement and the first claim are trivial. For the \textbf{second claim} let $K$ be as required and $(s_n)_{n\geqslant1}$ a dense sequence in $K$. Let $S\subseteq C(K)$ be the set of all functions of the form $\sigma(x)=\min\{h_i+q\cdot d(x,s_i)\;|\;i\leqslant n\}$ where $h_i\in\setQ$ and $q\in\setQ$. This $S$ is countable. Now let $f\in C(K)$ and $\varepsilon\in(0,3)$ be arbitrary. By T12, there is some $\delta>0$ such that $d(x,y)\leqslant\delta$ implies $|f(x)-f(y)|\leqslant\frac{\varepsilon}{3}$ in $X$. Let $q\in\setQ$ be such that $q\geqslant(\text{diam}f(K)+1)/\delta$ and $\gamma=\varepsilon/(3q)$. We have $\gamma\leqslant\delta(\varepsilon/3)/(\text{diam}f(K)+1)<\delta$. Let $\;\mathcal{U}$ be a finite family of balls of radius $\gamma$ which covers $K$ and $n\geqslant1$ such that each of the balls contains some $s_i$ with $i\leqslant n$. Now for each such $i$ pick a $h_i\in\setQ$ such that $f(s_i)\leqslant h_i\leqslant f(s_i)+\frac{\varepsilon}{3}$ which completes a description of some $\sigma\in S$. Now for every $x\in K$ there exists some $i\leqslant n$ such that $d(x,s_i)\leqslant\gamma$ and for all such $i$ we have $|f(x)-(h_i+q\cdot d(x,s_i))|\leqslant|f(x)-f(s_i)|+|f(s_i)-h_i|+q\cdot d(x,s_i)\leqslant\frac{\varepsilon}{3}+\frac{\varepsilon}{3}+q\gamma=\varepsilon$, while for all other $i\leqslant n$ we have either $d(x,s_i)\in(\gamma,\delta)$ in which case $h_i+q\cdot d(x,s_i)\geqslant f(s_i)+q\gamma\geqslant f(x)-\frac{\varepsilon}{3}+\frac{\varepsilon}{3}=f(x)$ or $d(x,s_i)\geqslant\delta$ in which case $h_i+q\cdot d(x,s_i)>h_i+\text{diam}f(X)\geqslant h_i-f(s_i)+f(x)\geqslant f(x)$. We showed that the first kind of $i$ brought $\sigma$ down to $[f(x)-\varepsilon,f(x)+\varepsilon]$ while other kinds of $i$ didn't lower it further. It follows that $|\sigma(x)-f(x)|\leqslant\varepsilon$ and hence $\lVert\sigma-f\rVert\leqslant\varepsilon$ proving that $S$ is dense in $C(K)$. To the \textbf{third claim}: For every $x\in X$ let $f_x(k)=f(x,k)$. Backward direction: By T1, for every $x\in X$ and $\varepsilon>0$ it is enough to find an open neighborhood of $x$ such that for every $y$ in it we have $\lVert f_y-f_x\rVert<\varepsilon$. Let $\pi:X\tms K\to X$ be the projection and $\phi:X\tms K\to\setR:(y,k)\mapsto|f_y(k)-f_x(k)|$: $\phi$ is continuous as compositions and products of continuous functions are so $A=\phi^{-1}([\varepsilon,\infty))$ is closed and, by T6, so is $\pi(A)$. Now $\pi(A)^c$ is the desired neighborhood of $x$. Forward direction: Similarly, for every $(x,k)\in X\tms K$ and $\varepsilon>0$ we have $\{y\mapsto f_y\}^{-1}((f(x,k)-\frac{\varepsilon}{2},f(x,k)+\frac{\varepsilon}{2}))\tms f_x^{-1}((x-\frac{\varepsilon}{2},x+\frac{\varepsilon}{2}))$ be an open neighborhood we want. For the \textbf{fourth claim} let $\varepsilon>0$. If $\phi$ is uniformly continuous then there is some $\delta>0$ such that $|x-y|\leqslant\delta$ for $x,y\in\setR$ implies $|\phi(x)-\phi(y)|\leqslant\varepsilon$. Then, if $\lVert f-g\rVert\leqslant\delta$ for $f,g\in C(K)$ we have $|f(x)-g(x)|\leqslant\delta$ and $|\phi(f(x))-\phi(g(x))|\leqslant\varepsilon$ for every $x\in K$, therefore $\lVert\phi\circ f-\phi\circ g\rVert=\max_{x\in K}|\phi(f(x))-\phi(g(x))|\leqslant\varepsilon$. Now let's prove that the mapping is continuous for continuous $\phi$ at arbitrary $f\in C(K)$. Let $a$ and $b$ be the minimum and maximum of $f$ on $K$. By T12, $\phi$ is uniformly continuous on $[a-\varepsilon,b+\varepsilon]$ so there is some $\delta>0$ (we can impose $\delta\leqslant\varepsilon$) such that $|x-y|\leqslant\delta$ for $x,y\in[a-\varepsilon,b+\varepsilon]$ implies $|\phi(x)-\phi(y)|\leqslant\varepsilon$. When $\lVert f-g\rVert\leqslant\delta$ for $g\in C(K)$, for every $x\in K$ we have $f(x),g(x)\in[a-\varepsilon,b+\varepsilon]$, $|f(x)-g(x)|\leqslant\delta$ and $|\phi(f(x))-\phi(g(x))|\leqslant\varepsilon$. Therefore, $\lVert\phi\circ f-\phi\circ g\rVert=\max_{x\in K}|\phi(f(x))-\phi(g(x))|\leqslant\varepsilon$.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{T18} Let $\rho$ be the equivalence relation on $K^2$ with the diagonal $D$ of $K^2$ being its only nonsingleton class. $\Delta(K)$, up to the homeomorphism from T16, is the preimage of closed $\{0\}\subseteq\setR$ under evaluation at $D$ on $C(K^2/\rho)$ which is continuous.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{T19} The well-definedness and the properties of the first claim are all straightforward to prove. The function $R\to\Delta(K):f\mapsto\vop{f}$ is continuous by the first claim, which by T17.3 leads to the function $R\tms K^2:(f,x,y)\mapsto\vop{f}(x,y)$ being continuous too, which by T17.3 again, leads to the function $K^2\to C(R):(x,y)\mapsto\{f\mapsto\vop{f}(x,y)\}$ being continuous, which finally by T17.1 leads to the function $\vop{R}:K^2\to\setR:(x,y)\mapsto\max_{f\in R}\vop{f}(x,y)$ being continuous. It is trivial that $\vop{R}$ is zero on the diagonal therefore $\vop{R}\in\Delta(K)$ is fully shown.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{T20} For the first claim let $\vop{f}\leqslant\lambda$ for some $f:K\to\setR$. To show that $f$ is continuous, for every $x\in K$ and $\varepsilon>0$ we need an open neighborhood $U\subseteq K$ of $x$ such that $f(U)\subseteq(f(x)-\varepsilon,f(x)+\varepsilon)$. Taking $U$ to be the preimage of $(-\varepsilon,\varepsilon)$ under $K\to\setR:y\mapsto|\lambda(x,y)|+|\lambda(y,x)|$ is enough. Closednesses in the \textbf{first claim} is straightforward to prove. $\mathcal{E}_\lambda$ is the preimage of $\{f\in C(K^2)\;|\;f\leqslant\lambda\}$, which is convex, under the mapping from T19, which is linear. Therefore $\mathcal{E}_\lambda$ is convex. For the \textbf{second and third claim} let $\varepsilon>0$ be arbitrary. For every $x\in K$ the preimage of $(-\frac{\varepsilon}{3},\frac{\varepsilon}{3})$ under $K\to\setR:y\mapsto|\lambda(x,y)|+|\lambda(y,x)|$ is an open neighborhood $U_x$ of $x$ in which $f$ differs from $f(x)$ by less than $\frac{\varepsilon}{3}$. $K$ is compact so it is covered by finitely many such neighborhoods: $U_{x_1},\ldots,U_{x_n}$. To continue with the \textbf{second claim}, the interval $[-L,L]$ is totally bounded in $\setR$ so it can be covered by finitely many open sets $V_1,\ldots,V_m$ each of diameter less than $\frac{\varepsilon}{3}$. By finite choice, for each $p:\{1,\ldots,n\}\to\{1,\ldots,m\}$ choose one $f_p\in E_\lambda$, if such exists, that for all $i=1,\ldots,n$: $f(x_i)\in V_{p(i)}$. Balls of radius $\varepsilon$ centered at these $f_p$ cover $\mathcal{E}_\lambda$: Let $f\in\mathcal{E}_\lambda$ be arbitrary. For each $i=1,\ldots,n$ choose one $p(i)$ such that $f(x_i)\in V_{p(i)}$. Now for each $x\in K$ there is some $U_{x_k}$ containing it and:
+	
+	\centerline{$|f(x)-f_p(x)|\leqslant|f(x)-f(x_k)|+|f(x_k)-f_p(x_k)|+|f_p(x_k)-f_p(x)|<\frac{\varepsilon}{3}+\frac{\varepsilon}{3}+\frac{\varepsilon}{3}=\varepsilon$.}
+	
+	\hangindent0.8cm\hangafter1
+	To continue with the nontrivial direction of the \textbf{third claim} let $(f_i)_{i\geqslant1}$ converge pointwise to $f:K\to\setR$. For any $x,y\in K$ we have: $\vop{f}(x,y)=f(x)-f(y)=\lim_{i\to\infty}(f_i(x)-f_i(y))=\lim_{i\to\infty}\vop{f_i}(x,y)\leqslant\lim_{i\to\infty}\lambda(x,y)=\lambda(x,y)$. This means $\vop{f}\leqslant\lambda$ and therefore $f\in C(K)$. Now for every $j\leqslant n$ there is some $m_j\in\setN$ such that for all $i\geqslant m_j$ we have $|f_i(x_j)-f(x_j)|\leqslant\frac{\varepsilon}{3}$. But this, for every $x\in U_{x_j}$, implies $|f_i(x)-f(x)|\leqslant|f_i(x)-f_i(x_j)|+|f_i(x_j)-f(x_j)|+|f(x_j)-f(x)|\leqslant2\cdot\frac{\varepsilon}{3}=\varepsilon$. If we substitute $m_j$'s with $\max_{j\leqslant n}m_j$, then for every $i\geqslant m$ and $x\in\bigcup_{j\leqslant n}U_{x_j}=K$ we have the same $|f_i(x)-f(x)|\leqslant\varepsilon$. Therefore $|f-f_i|\leqslant\varepsilon$. For the \textbf{fourth claim} let $\Phi(L)=\sup_{|x-y|\leqslant L}|\phi(x)-\phi(y)|$ for $L\geqslant0$. It is obviously non-decreasing. Let $A,B\geqslant0$, $x,y\in\setR$ such that $|x-y|\leqslant A+B$ and $c=(Ay+Bx)/(A+B)$. We have $|x-c|\leqslant A$, $|y-c|\leqslant B$ and $|\phi(x)-\phi(y)|\leqslant|\phi(x)-\phi(c)|+|\phi(y)-\phi(c)|\leqslant\Phi(A)+\Phi(B)$. Since $x$ and $y$ were arbitrary, we got $\Phi(A+B)\leqslant\Phi(A)+\Phi(B)$. Previous properties of $\Phi$, together with $\lim_{L\to0^+}\Phi(L)=0$ (which holds because of uniform continuity of $\phi$) imply the continuity of $\Phi$. Let $\Lambda(x,y)=|\lambda(x,y)|+|\lambda(y,x)|$, which is in $\Delta(K)$. The claim is satisfied for $\kappa=\Phi\circ\Lambda$ (which is in $\Delta(K)$ becuase $\Phi$ is continuous and $\Phi(0)=0$); for arbitrary $x,y\in K$ and $f\in\mathcal{E}_\lambda$: $\vop{(\phi\circ f)}\leqslant|\phi(f(x))-\phi(f(y))|\leqslant\Phi(|\vop{f}(x,y)|)\leqslant\Phi(\Lambda(x,y))$. For the \textbf{fifth claim}: Let $\varepsilon>0$. The set $\{f\in\mathcal{E}_\lambda\;|\;f\geqslant0\,\land\,\lVert f\rVert\geqslant\delta\}$ is closed for any $\delta>0$ as it equals $\{f\in\mathcal{E}_\lambda\;|\;\lVert f\rVert\geqslant\delta\}\cap\bigcap_{x\in K}\{f\in\mathcal{E}_\lambda\;|\;f(x)\geqslant0\}$: The first set is closed because the norm is continuous while each set in the iterated intersection is closed because restriction on any $x\in K$ is continuous. Because of this, it is enough to prove: $\conv\{f\in\mathcal{E}_\lambda\;|\;f\geqslant0\,\land\,\lVert f\rVert\geqslant\varepsilon\}\subseteq\{f\in\mathcal{E}_\lambda\;|\;f\geqslant0\,\land\,\lVert f\rVert\geqslant\delta\}$ for some $\delta>0$. For every $x\in K$ define $R_x=\{y\in K\;|\;\lambda(x,y)<\frac{\varepsilon}{2}\}$ - it is an open set containing $x$. By the compactness of $K$ there exist some $x_1,\ldots,x_n$ from $K$ such that $K=R_{x_1}\cup\ldots\cup R_{x_n}$. We proceed to prove that $\delta=\frac{\varepsilon}{2n}$ satisfies the hypothesis. Take arbitrary $F$ from the LHS: $F=\sum_{j=1}^ka_jf_j$, where $(a_j)$ are convex coefficients and $f_j\in\{f\in\mathcal{E}_\lambda\;|\;f\geqslant0\,\land\,\lVert f\rVert\geqslant\varepsilon\}$ for each $j$. By finite choice, for each $j$ choose some $m_j\in K$ such that $f(m_j)\geqslant\varepsilon$. Every $m_j$ is in some $R_{x_i}$ and thus: $\sum\{a_j\;|\;m_j\in R_{x_1}\}+\ldots+\sum\{a_j\;|\;m_j\in R_{x_n}\}\geqslant\sum_ja_j=1$. Now there is some $i$ such that $\sum\{a_j\;|\;m_j\in R_{x_i}\}\geqslant\frac{1}{n}$, let $J=\{j\;|\;m_j\in R_{x_i}\}$. We have: $\lVert F\rVert\geqslant F(x_i)=\sum_ja_jf_j(x_i)\geqslant\sum_{j\in J}a_jf_j(x_i)=\sum_{j\in J}a_jf_j(m_j)-\sum_{j\in J}a_j(f_j(m_j)-f_j(x_i))\geqslant\varepsilon\sum_{j\in J}a_j-\sum_{j\in J}a_j(-\lambda(x_i,m_j))\geqslant\varepsilon\sum_{j\in J}a_j-\frac{\varepsilon}{2}\sum_{j\in J}a_j\geqslant\frac{\varepsilon}{2n}=\delta$.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{T21.} For the \textbf{first claim}, for every $t\in K$ we have: $\sup\{\phi(x)(t)\;|\;x\in\overbar{\conv R}\}=\sup\{\phi(x)(t)\;|\;x\in\conv R\}\leqslant F(t)$. The equality holds by the continuity of $\phi$ and the inequality by its convexity. For the \textbf{second claim} let $\mathcal{C}(X)$ be the formula of the claim when $\geqslant\varepsilon$ is replaced with the string $X$. Then, let $\mathcal{O}(X)$ be $\mathcal{C}(X)$ with $\conv R$ replacing $\overbar{\conv R}$. We shall prove that $\mathcal{C}(\geqslant\varepsilon)$ is true. We will reach it via $\mathcal{O}(>\varepsilon)\Rightarrow\mathcal{C}(>\varepsilon)\Rightarrow\mathcal{C}(>\frac{\varepsilon}{2})\Rightarrow\mathcal{C}(\geqslant\varepsilon)$. The second implication holds because the quantifiers $(\forall\varepsilon:\varepsilon>0)$ and $(\forall\varepsilon:\frac{\varepsilon}{2}>0)$ are equivalent and the third implication holds because $\geqslant\varepsilon$ implies $>\frac{\varepsilon}{2}$. We have $\conv R\cap\{x\in V\;|\;d(x,R)>\varepsilon\}\subseteq\overbar{\conv R}\cap\{x\in V\;|\;d(x,R)>\varepsilon\}\subseteq\overbar{\conv R\cap\{x\in V\;|\;d(x,R)>\varepsilon\}}$; the latter holds because $\{x\in V\;|\;d(x,R)>\varepsilon\}$ is open. Let $A,B$ and $C$ be the infimum of (the values of) $x\mapsto\lVert F-\phi(x)\rVert$ on these $3$ domains, respectively. From the poset relations we have $A\geqslant B\geqslant C$ and from the continuity of the mapping we have $A=C$. Therefore, $A=B$. $\mathcal{O}(>\varepsilon)$ states $A>0$, while $\mathcal{C}(>\varepsilon)$ states $B>0$, so in fact these two formulas are equivalent. It is now enough to show that $\mathcal{O}(>\varepsilon)$ is true. So let $\varepsilon>0$ and take arbitrary $x\in\conv R$ represented with $x=\sum_{i=1}^na_ix_i$ where $(a_i)$ are convex coefficients and $x_i\in R$. Let $\gamma(x,r)=\sum\{a_j\;|\;x_j\in B(x;r)\}$ for $x\in R$ and $r>0$ and $\mu(r)=\max_{x\in R}\gamma(x,r)$ for $r>0$; $\mu$ is well defined because the image of $\gamma$ is a finite set (limited in size by $2^n$). (Assuming $\varepsilon<\text{diam}R$,) if $\rho=(\text{diam}R-\varepsilon)/(\text{diam}R-\frac{2}{3}\varepsilon)<\mu(\frac{2}{3}\varepsilon)=\gamma(y,\frac{2}{3}\varepsilon)$ then $d(x,R)\leqslant d(x,y)<\frac{2}{3}\rho\varepsilon+(1-\rho)\text{diam}R=\varepsilon$ and the claim is vacuously true, so we assume $\mu(\frac{2}{3}\varepsilon)\leqslant\rho$. By T11.3, $R$ is totally bounded so for some $y_1,\ldots,y_m\in R$ we have $R\subseteq\bigcup_{j=1}^mB(y_j;\frac{1}{3}\varepsilon)$ and therefore $\gamma(y,\frac{1}{3}\varepsilon)\geqslant\frac{1}{m}$ for some $y=y_j$. Let's introduce $I=\{i\;|\;d(y,x_i)<\frac{1}{3}\varepsilon\}$, $J=\{j\;|\;\frac{1}{3}\varepsilon\leqslant d(y,x_j)<\frac{2}{3}\varepsilon\}$ and $K=\{k\;|\;\frac{2}{3}\varepsilon\leqslant d(y,x_k)\}$, with $|\textbullet|=\sum\{a_\iota\;|\;\iota\in\textbullet\}$ for these sets; $|I|\geqslant\frac{1}{m}$ and $|K|\geqslant1-\rho$ holds. We follow this short sequence of implications:
+	
+	\vspace{-8pt}
+	$$\hspace{100pt}x=\sum_{j\in J}a_jx_j+(|I|+|K|)\sum_{i\in I}\sum_{k\in K}\frac{a_ia_k}{|I|\cdot|K|}\cdot\frac{|I|\cdot x_i+|K|\cdot x_k}{|I|+|K|},$$
+	\vspace{-8pt}
+	$$\text{then, since }\phi\text{ is convex, }\hspace{12pt}\phi(x)\leqslant\sum_{j\in J}a_j\phi(x_j)+(|I|+|K|)\sum_{i\in I}\sum_{k\in K}\frac{a_ia_k}{|I|\cdot|K|}\phi\left(\frac{|I|\cdot x_i+|K|\cdot x_k}{|I|+|K|}\right),\hspace{12pt}$$
+	\vspace{-8pt}
+	$$\text{then, since }\forall j:\phi(x_j)=F,\hspace{15pt}\frac{F-\phi(x)}{|I|+|K|}\geqslant\sum_{i\in I}\sum_{k\in K}\frac{a_ia_k}{|I|\cdot|K|}\left(F-\phi\left(\frac{|I|\cdot x_i+|K|\cdot x_k}{|I|+|K|}\right)\right).\hspace{18pt}$$
+	\vspace{-8pt}
+	
+	\hangindent0.8cm\hangafter1
+	Denote the last RHS by $\theta$. Let $S$ be the image of $[\frac{1}{m},\rho]\tms\{(a,b)\in R^2\;|\;d(a,b)\geqslant\frac{1}{3}\varepsilon\}$ under the continuous mapping $(\zeta,a,b)\mapsto F-\phi(\zeta\cdot a+(1-\zeta)\cdot b)$; $S$ is compact by T4. The zero function is not in $S$ by strict convexity of $\phi$ so the norm on $S$ reaches a positive minimum, call it $\xi$. We can now state that $S\subseteq\{f\in\mathcal{E}_\vop{S}\;|\;f\geqslant0\,\land\,\lVert f\rVert\geqslant\xi\}$. By T20.4 there is some $\beta>0$ such that $\lVert\theta\rVert\geqslant\beta$. We need to notice that $\beta$ does not depend on $x$ and only depends on $R$ and $\varepsilon$: such dependence had variables $\rho$, $m$ and $S$ - the only variables we used to define $\beta$. It is now an easy consequence that $\lVert F-\phi(x)\rVert\geqslant(|I|+|K|)\cdot\lVert\theta\rVert\geqslant(\frac{m+1}{m}-\rho)\cdot\beta$ with this bound not depending on $x$. We concluded the truth of $\mathcal{O}(>\varepsilon)$ with the choice $\delta=(\frac{m+1}{m}-\rho)\cdot\beta$.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{G1} Let $\sigma:G\tms X\to G\tms X:(g,x)\mapsto(g,gx)$. It is already evident that $\sigma$ is bijective. The action of $G$ and $g\mapsto g^{-1}$ are continuous by definition and so are $\sigma$ and $\sigma^{-1}$ as compositions and products of continuous functions are. The action of $G$ is a composition of $\sigma$ and projection to $X$ so it is trivially open and, by T7, closed too.
+	
+	%\Ptn{G2} $U^c\tms F^{-1}$ is closed in $G^2$ so $U^c\cdot F^{-1}$ is closed by G1 for $X=G$. For $x\in G$ we have:
+	
+	%\centerline{$xF\subseteq U\Leftrightarrow(xF)\cap U^c=\varnothing\Leftrightarrow e\not\in U^c\cdot(xF)^{-1}=U^c\cdot F^{-1}\cdot x^{-1}\Leftrightarrow x\not\in U^c\cdot F^{-1}\Leftrightarrow x\in(U^c\cdot F^{-1})^c$.}
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{G2} Assembling a proof is straightforward knowing that restricting a pseudometric space doesn't change the distance and that restricting a continuous function retains continuity.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{G3} The \textbf{first claim}: $d(Gx,O)=\min_{g\in G}d(gx,O)=\min_{g\in G}d(gx,gO)=\min_{g\in G}d(x,O)=d(x,O)$. The \textbf{second claim}: $d(O_1,O_2)+d(O_2,O_3)=d(O_1,c)+d(c,O_3)=\min_{x_1\in O_1,x_3\in O_3}d(x_1,c)+d(c,x_3)\geqslant\min_{x_1\in O_1,x_3\in O_3}d(x_1,x_3)=d(O_1,O_3)$ for any $O_i\in X/G$ and $c\in O_2$. If $d$ was a metric and $O_1\neq O_2$ from $X/G$, then the minimum of $d$ over the compact (T4, T7) $O_1\tms O_2$ is positive, and that is $d(O_1,O_2)$. The \textbf{third claim}: For any $x\in X$, $O\in X/G$ and $r>0$: $x\in O+r\Leftrightarrow d(O,x)<r\Leftrightarrow d(O,Gx)<r\Leftrightarrow Gx\in \{O\}+r$.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{G4} It's a pullback of a pseudometric thus a pseudometric itself. For $O_1,O_2\in X/G$: $d^G(O_1,O_2)=\min_{x_i\in O_i}d^G(x_1,x_2)=\min_{x_i\in O_i}d(Gx_1,Gx_2)=\min_{x_i\in O_i}d(O_1,O_2)=d(O_1,O_2)$.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{G5} The original mapping, call it $\Gamma$, is open and closed since such is the action of $G$ on $X$ which is continuous by the definition of topology on $X/G$. Lip:$1$ property follows directly from the $\min$ from the definition of $d$ between sets and as a direct consequence we have the \textbf{first claim}. If $d=d^G$, then $\Gamma$ preserves distance and the converse holds. For the \textbf{third claim} let $X/G$ be complete and $(x_n)_{n\geqslant1}$ a Cauchy sequence in $X$. From the first claim and completeness of $X/G$ it follows that $(Gx_n)_{n\geqslant1}$ converges to some $O\in X/G$. The functions $f_n:O\to\setR:x\mapsto d(x,x_n)$ are all Lip:$1$ so their pointwise infimum $f$ is Lip:$1$ too and, by T15, it reaches its minimum $m$. For each $n$ we have that the minimal value of $f_n$ is $d(O,x_n)=d(O,Gx_n)$ so these minimal values converge to $0$, i.e. $m=0$. A minimum in $O$ is a limit point of $(x_n)_{n\geqslant1}$ which has to be unique since $(x_n)_{n\geqslant1}$ is Cauchy. The \textbf{fourth claim} is easy as for every dense sequnce $(s_n)_{n\geqslant1}$ in $X$, the sequence $(Gs_n)_{n\geqslant1}$ is dense in $X/G$. This is a consequence of that $\Gamma$ is Lip:$1$. Now we can focus on the \textbf{second claim}. \textbf{Forward direction of compactness} is an application of T2 with $B=Y=X/G$, $A=X$ and the relation $U\sim V$ iff $U$ is the union of orbits in $V$. For the \textbf{backward direction of compactness} we follow the proof of T7. Let $\;\mathcal{U}$ be a family of open sets in $X$ which covers $X$, $\mathcal{F}$ the family of all finite subsets of $\;\mathcal{U}$ and $f$ a function on $\mathcal{F}$ defined by $f(C)=\Gamma((\bigcup C)^c)^c$. By closedness of $\Gamma$, the codomain of $f$ is the topology of $X/G$. Every $O\in X/G$ is compact (by T4) so it is covered by some $C\in\mathcal{F}$, implying that $O\in f(C)$. We conclude that $f(\mathcal{F})$ covers $X/G$, then by its cmpactness there exists a finite $\mathcal{V}\subseteq f(\mathcal{F})$ which covers $X/G$. Now by finite choice, $f^{-1}$ on $\mathcal{V}$ can be restricted to a function $g:\mathcal{V}\to\mathcal{F}$. The union of the range of $g$ is a finite subfamily of $\;\mathcal{U}$ which covers $X$. \textbf{Forward direction of total boundedness} is trivial because a uniformly continuous mapping (which $\Gamma$ is) preserves total boundedness. For the \textbf{backward direction of total boundedness}, for any $\varepsilon>0$ choose a finite $\Omega\subseteq X/G$ such that $\Omega+\frac{\varepsilon}{2}=X/G$. By G3.2 we have $\bigcup\Omega+\frac{\varepsilon}{2}=X$. Now, by finite choice, for each $O\in\Omega$ (which is compact by T4 and therefore totally bounded by T11.3) choose a finite $C_O\subseteq O$ such that $C_O+\frac{\varepsilon}{2}\supseteq O$. Now by F1.1 and F3.3 we have: $\bigcup_{O\in\Omega}C_O+\varepsilon\supseteq\bigcup_{O\in\Omega}(C_O+\frac{\varepsilon}{2})+\frac{\varepsilon}{2}\supseteq\bigcup_{O\in\Omega}O+\frac{\varepsilon}{2}=\bigcup\Omega+\frac{\varepsilon}{2}=X$.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{G6} Let $(x_i)_{i\geqslant1}$ be a Cauchy sequence in $(X,d^G)$. Henceforth, we assume $d$ on $X$. To show that $\bigcup_{i\geqslant1}Gx_i$ is totally bounded, let $\varepsilon>0$ be arbitrary. There exists some $n\geqslant1$ such that $(\forall i\geqslant n)d^G(x_i,x_n)\leqslant\frac{\varepsilon}{2}$. The sets $Gx_n$ and $\bigcup_{i<n}Gx_i$ are compact and, by T11.3, totally bounded. Take some $c_1,\ldots,c_k\in Gx_n$ such that the balls $B(c_i;\frac{\varepsilon}{2})$ cover $Gx_n$. Now the balls $B(c_i;\varepsilon)$ will cover $\bigcup_{i\geqslant n}Gx_i$. It follows $\bigcup_{i\geqslant1}Gx_i$ can be covered by balls of radius $\varepsilon$ as the union of two such sets. Now by T10 there is a subsequence of $(x_i)_{i\geqslant1}$ which is Cauchy in $(X,d)$. This space is complete so this subsequence has a limit which turns out to be a limit of $(x_i)_{i\geqslant1}$ since $d^G\leqslant d$.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{G7} Preservation of distance is easy so let's show that $G$ acts continuously on $C(K)$. By T1, for every $(g,f)\in G\tms C(K)$ and $\varepsilon>0$ it is enough to find an open neighborhood of $(g,f)$ in which for every $(g^\prime,f^\prime)$ we have $\lVert g^\prime f^\prime-gf\rVert\leqslant\varepsilon$. $G$ acts continuously on $Gf$ since $G\to C(K):g\mapsto gf$ is the slicing of $G\tms K\to\setR:(g,x)\mapsto f(g^{-1}x)$ which is continuous as a composition of $f$, the action of $G$ on $K$ and the inversion in $G$. This implies that there is a neighborhood $U$ of $g$ in $G$ such that for all $g^\prime$ in it we have $\lVert g^\prime f-gf\rVert\leqslant\frac{\varepsilon}{2}$. Now $U\tms B(f;\frac{\varepsilon}{2})$ is an open neighborhood of $(g,f)$ that we need.
+	
+	%\hangindent0.8cm\hangafter1
+	%\Ptn{G8} For the well-definedness: $C(K)\to\Delta(K^2)$ from T18 restricted to $O$ is continuous. $\vop{O}$ is the $\max$ from T17.1 applied to this function and so it is continuous. Next, for $O_1,O_2\in C(K)/G$ let $f_i\in O_i$ be such that $\lVert f_1-f_2\rVert=\lVert O_1-O_2\rVert=R$. By the first claim we have $\vop{f_1}\leqslant\vop(f_2)+2R$ which at every $(x,y)\in K^2$ implies:
+	
+	%\centerline{\hspace{24pt}$\vop{O_1}(x,y)=\max_{f\in O_1}\vop{f}(x,y)=\max_{g\in G}f_1(g^{-1}x)-f_1(g^{-1}y)\leqslant\max_{g\in G}f_2(g^{-1}x)-f_2(g^{-1}y)+2R=\vop{O_2}(x,y)+2R$,}
+	
+	%further implying $\vop{O_1}\leqslant\vop{O_2}+2R$. Analogously we have $\vop{O_2}\leqslant\vop{O_1}+2R$ which finally gives $\lVert\vop{O_1}-\vop{O_2}\rVert\leqslant 2R$.
+	
+	%\hangindent0.8cm\hangafter1
+	%\Ptn{G9} Let $(O_i)_{i\geqslant1}$ be a Cauchy sequence in $C(K)/G$ and $f_i\in O_i$ a choice on it. Let $\lambda_n=\max_{i\leqslant n}\vop{O_i}$. By G8.1, this sequence is Cauchy and, since $\Delta(K)$ is complete as a closed subset of a complete space, it reaches the limit $\lambda=\sup_{i\geqslant1}\vop{O_i}$ in $\Delta(K)$. A Cauchy sequence is bounded so there is some $L\geqslant0$ such that $\lVert f_i\rVert=d(O_i,G0)\leqslant L$ for all $i\geqslant1$. Also all $f_i$ are inside $E_\lambda$. By T20.2 and T10, $(f_i)_{i\geqslant1}$ has a Cauchy subsequence which is convergent because $E_\lambda$ is complete as a closed subset of a complete space. Let this limit be $f$. Now $Gf$ is the limit of $(O_i)_{i\geqslant1}$.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{G8} $O\subseteq\mathcal{E}_\vop{O}\cap B[L]$ follows shortly from the definition, then the convex hull of $O$ is again a subset of $\mathcal{E}_\vop{O}\cap B[L]$ since $\mathcal{E}_\vop{O}\cap B[L]$ is convex and finally $\overbar{\cor O}\subseteq\mathcal{E}_\vop{O}\cap B[L]$ since $\mathcal{E}_\vop{O}\cap B[L]$ is closed. $G\overbar{\cor O}=\overbar{\cor O}$ follows shortly from $GO=O$ so $\mathcal{G}\in\overbar{\cor O}/G$ implies $\mathcal{G}\subseteq\overbar{\cor O}$ which quickly implies $\overbar{\cor\mathcal{G}}\subseteq\overbar{\cor O}$. For the \textbf{second claim}, let $\varepsilon>0$ be arbitrary and $x\in O$ and $y\in\mathcal{G}$ be such that $\lVert x-y\rVert<d(O,\mathcal{G})+\varepsilon$. Every $z\in\cor O$ can be written as $\sum_{i=1}^na_ig_ix$ where $(a_i)$ are convex coefficients and $g_i\in G$ for every $i$. Let $t=\sum_{i=1}^na_ig_iy$; it is obviously in $\cor\mathcal{G}$ and $\lVert z-t\rVert=\lVert\sum_{i=1}^na_ig_i(x-y)\rVert\leqslant\sum_{i=1}^na_i\lVert g_i(x-y)\rVert=\sum_{i=1}^na_i\lVert x-y\rVert=\lVert x-y\rVert=d(O,\mathcal{G})+\varepsilon$. This proves $\cor O\subseteq\cor\mathcal{G}+(d(O,\mathcal{G})+\varepsilon)$ and similarly we have $\cor\mathcal{G}\subseteq\cor O+(d(O,\mathcal{G})+\varepsilon)$. Together it implies $H(\cor O,\cor\mathcal{G})\leqslant d(O,\mathcal{G})$ since $\varepsilon>0$ was arbitrary. Then the desired inequality follows because of F7.1.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{G9} $\overbar{\cor(Gf)}=\{f\}$ holds because the convex hull of a singleton is a singleton and $C(K)$ is a $T_1$ space.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{F1} For all $y\in E$: $y\in\{x\in E\;|\;d(x,X)<r\}\Leftrightarrow d(y,X)<r\Leftrightarrow(\exists x\in X)d(y,x)<r\Leftrightarrow(\exists x\in X)y\in B(x;r)\Leftrightarrow y\in\bigcup_{x\in X}B(x;r)$ and we have the equivalence. For the first claim: $(\bigcup\mathcal{F})+r=\bigcup_{x\in\bigcup\mathcal{F}}B(x;r)=\bigcup_{X\in\mathcal{F}}\bigcup_{x\in X}B(x;r)=\bigcup_{X\in\mathcal{F}}(X+r)$. For the second claim: $X+r=\{x\in E\;|\;d(x,X)<r\}=\{x\in E\;|\;d(x,\overbar{X})<r\}=\overbar{X}+r$.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{F2} For all $y\in E$: $y\in(X^c+r)^c\Leftrightarrow y\not\in X^c+r\Leftrightarrow d(y,X^c)\geqslant r\Leftrightarrow B(y;r)\cap X^c=\varnothing\Leftrightarrow B(y;r)\subseteq X\Leftrightarrow y\in\{x\in E\;|\;B(x;r)\subseteq X\}$ and we have the equivalence. For the first claim: $(\bigcap\mathcal{F})-r=((\bigcap\mathcal{F})^c+r)^c=((\bigcup_{X\in\mathcal{F}}X^c)+r)^c=(\bigcup_{X\in\mathcal{F}}(X^c+r))^c=\bigcap_{X\in\mathcal{F}}(X^c+r)^c=\bigcap_{X\in\mathcal{F}}(X-r)$. For the second claim: $X-r=(X^c+r)^c=(\overbar{X^c}+r)^c=(\text{int}(X)^c+r)^c=\text{int}(X)-r$.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{F3} The \textbf{first claim}: The case $a=0$ is trivial and $a>0$ is the complement of the definition F2. So let $a<0$: $X^c+a=X^c-(-a)=((X^c)^c+(-a))^c=(X-a)^c$. The \textbf{second and third claim}: If either $a$ or $b$ is $0$, the equality trivially holds. Assume now $a,b>0$: $X+(a+b)=\bigcup_{x\in X}B(x;a+b)\supseteq\bigcup_{x\in X}(B(x;a)+b)=(\bigcup_{x\in X}B(x;a))+r=(X+a)+b$, where we can put $=$ in place of $\supseteq$ if $E$ is a Euclidean space. Otherwise, if $a,b<0$: $X+(a+b)=X-((-a)+(-b))=(X^c+((-a)+(-b)))^c\subseteq((X^c+(-a))+(-b))^c=((X-(-a))^c+(-b))^c=((X+a)^c+(-b))^c=(X+a)-(-b)=(X+a)+b$, with an analogous comment about equality. The \textbf{fourth claim}: The case $a=b$ is obvious from the second equivalents of F1 and F2. For $r>0$ we have: $X=\bigcup_{x\in X}\{x\}\subseteq\bigcup_{x\in X}B(x;r)=X+r$ and $X-r=(X^c+r)^c\subseteq(X^c)^c=X$. We have just proven the case $X=Y$ when one of $a$ and $b$ is $0$ or $a<0<b$. Now if $0<a\leqslant b$, then $X+a\subseteq(X+a)+(b-a)\subseteq X+(a+b-a)=X+b$. Similarly, for $a\leqslant b<0$: $X+a=X+(b+(a-b))\subseteq (X+b)+(a-b)\subseteq X+b$. The case $X=Y$ is proven in whole. The general case: $X+a\subseteq X+b\subseteq Y+b$. The \textbf{fifth claim}: For $r>0$ and all $y\in E$: $y\in X\Rightarrow\{y\}\subseteq X\Rightarrow\{y\}+r=B(y;r)\subseteq X+r\Rightarrow y\in\{x\in E\;|\;B(x;r)\in X+r\}=X+r-r$, implying $X\subseteq X+r-r$; and $X^c\subseteq X^c+r-r=(X-r)^c-r=(X-r+r)^c\Rightarrow X-r+r\subseteq X$. The case where $X=Y$ is hereby proven, the extra case where $a=b$ is any real, but $X\subseteq Y$ holds by applying the previous point twice and the whole case about general $E$ follows. If $E$ is Euclidean and $0\leqslant a\leqslant b$: $X+a-a\subseteq X+a+(b-a)-(b-a)-a=X+b-b$; similarly for $a\leqslant b\leqslant 0$: $X+a-a=X+b+(a-b)-(a-b)-b\subseteq X+b-b$. The \textbf{sixth and seventh claim}: If $R>0$, then $\bigcup_{r<R}(X+r)=\bigcup_{0<r<R}\{x\in E\;|\;d(x,X)<r\}=\{x\in E\;|\;(\exists r\in(0,R))d(x,X)<r\}=\{x\in E\;|\;d(x,X)<R\}=X+R=\text{int}(X+R)$ because $X+R$ is open. Next, if $R<0$, then $\bigcap_{r>R}(X+r)=\bigcap_{r>R}(X^c-r)^c=(\bigcup_{r>R}(X^c-r))^c=(\bigcup_{-r<-R}(X^c+(-r)))^c=(X^c+(-R))^c=X+R=\overbar{X+R}$ because $X+R$ is closed. For $R=0$ we have $\bigcap_{r>R}(X+r)=\bigcap_{r>0}\{x\in E\;|\;d(x,X)<r\}=\{x\in E\;|\;(\forall r>0)d(x,X)<r\}=\{x\in E\;|\;d(x,X)=0\}=\overbar{X}=\overbar{X+R}$, and $\bigcup_{r<R}(X+r)=\bigcup_{r>0}(X^c+r)^c=(\bigcap_{r>0}(X^c+r))^c=(\overbar{X^c})^c=\text{int}(X)$. For the remaining case of $R>0$ we apply the case $R=0$ to $X+R$ to derive: $\overbar{X+R}=\bigcap_{r>0}(X+R+r)\subseteq\bigcap_{r>0}(X+(R+r))=\bigcap_{r>R}(X+r)$, where all relations are equalities if $E$ is a Euclidean space. Finally, for the remaining case $R<0$: $\bigcup_{r<R}(X+r)=\bigcup_{-r>-R}(X^c-r)^c=(\bigcap_{r>-R}(X^c+r))^c\subseteq(\overbar{X^c-R})^c=\text{int}((X^c-R)^c)=\text{int}(X+R)$. The \textbf{eighth point} is obvious since the definition of $X+r$ depends only on distance function (and $r$) which is unchanged under $\text{Iso}(E)$.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{F4} Equivalence $(1)\Leftrightarrow(3)$: $(\forall x\in X)(\exists y\in X)x\in B(y;r)\subseteq X\Leftrightarrow (\forall x\in X)(\exists y\in X-r)x\in B(y;r)\Leftrightarrow (\forall x\in X)x\in\bigcup_{y\in X-r}B(y;r)$ $\Leftrightarrow(\forall x\in X)x\in X-r+r\Leftrightarrow X\subseteq X-r+r\Leftrightarrow X=X-r+r$. Implication $(3)\Rightarrow(2)$ is trivial and its converse follows from: $X=(Y)+r\subseteq(Y+r-r)+r=X-r+r\subseteq X$ where all inclusions must be equalities because the ends coincide.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{F5} Pick any $x\in X$. For all $r<R$ we have $X=X-r+r$. Then $x\in X=X-r+r\Leftrightarrow x\in\bigcup_{y\in X-r}B(y;r)\Leftrightarrow(\exists y\in X-r)x\in B(y;r)$
+	
+	\hangindent0.8cm\hangafter1
+	$\Leftrightarrow(\exists y\in X-r)y\in B(x;r)\Leftrightarrow B(x;r)\cap(X-r)\neq\varnothing\Rightarrow B[x;R]\cap(X-r)\neq\varnothing$. Now by T8 and F3.7: $B[x;R]\cap(X-R)\neq\varnothing$. Take some $y$ from this intersection. We have $y\in X-R\Leftrightarrow B(y;R)\subseteq X-R+R\Rightarrow B[y;R]\subseteq\overbar{X-R+R}$ and also $y\in B[x;R]\Leftrightarrow x\in B[y;R]$. Together, we got $x\in\overbar{X-R+R}$ and since $x\in X$ was arbitrary, we got $X\subseteq\overbar{X-R+R}$.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{F6} Let's show that both definitions of $F(0)$ are equivalent. $\bigcap_{r>0}(F(r)-r)\subseteq\bigcap_{r>0}F(r)$ trivially holds. To show the opposite inclusion, let $a>0$. For all $b<a$ We have: $\bigcap_{r>0}F(r)\subseteq F(a-b)\subseteq F(a-b)+b-b=F(a)-b$. This implies $\bigcap_{r>0}F(r)\subseteq\bigcap_{b<a}F(a)-b=F(a)-a$. Since this holds for all $a$, the opposite is proven. Next, let's show that $F(r)$ is $r$-fat. Let $a<r$, we have: $F(a)-a+r=F(a)-a+a+(r-a)\subseteq F(a)+(r-a)\subseteq\overbar{F(a)-a+a}+(r-a)=F(a)-a+a+(r-a)=F(a)-a+r$. It is now established that $F(r)=F(a)+(r-a)=F(a)-a+r$ and therefore $F(r)$ is $r$-fat. Now let $0<a<b$, we have: $F(a)-a\subseteq F(a)-a+b-b=F(b)-b$ and therefore the family $\{F(r)-r\;|\;r>0\}$ satisfies the conditions of T8. Keep $0<a<b$ and let $x\in F(b)$. We have: $F(b)=F(a)-a+b=\bigcup_{y\in(F(a)-a)}B(y;b)\Rightarrow(\exists y\in F(a)-a)x\in B(y;b)\Leftrightarrow(\exists y\in F(a)-a)y\in B(x;b)\Leftrightarrow B(x;b)\cap(F(a)-a)\neq\varnothing$. This implies $B[x;b]\cap(F(a)-a)\neq\varnothing$. By T8 and F3.7 we get: $B[x;b]\cap F(0)\neq\varnothing$. It then implies $(\exists y\in F(0))x\in B[y;b]$ and further, $x\in\bigcup_{y\in F(0)}B[y;b]\subseteq\overbar{F(0)+b}$. Since $x\in F(b)$ was arbitrary we got $F(b)\subseteq\overbar{F(0)+b}$ and this holds for every $b>0$. Keep $0<a<b$: $F(0)+b\subseteq F(b)-b+b=F(b)=F(a)+(b-a)\subseteq\overbar{F(0)+a}+(b-a)=F(0)+a+(b-a)=F(0)+b$ and finally it is established that $F(b)=F(0)+b$ for every $b>0$.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{F7} Let $X,Y,Z\in E$ and $\mathcal{F}\subseteq E$. The distance $H$ is well-defined because $X+\infty=E$ for any $X$. For the triangle inequality, let $H(X,Y)<\infty$ and $H(Y,Z)<\infty$. For every $a>H(X,Y)$ and $b>H(Y,Z)$ we have: $Z\subseteq Y+b\subseteq X+a+b\subseteq X+(a+b)$ (analogously with the other direction) and the infimum of $H(X,Z)$ is no greater than $H(X,Y)+H(Y,Z)$. The directions $\leqslant$ and $\Leftarrow$ in the \textbf{first two claims} follow directly from F1.2. For the opposite, we have $\overbar{X}\subseteq\overbar{Y+r}\subseteq(Y+r)+\varepsilon\subseteq\overbar{Y}+(r+\varepsilon)$ for all $r>H(X,Y)$ and $\varepsilon>0$ yielding $H(\overbar{X},\overbar{Y})\leqslant H(X,Y)+\varepsilon$ and $H(\overbar{X},\overbar{Y})\leqslant H(X,Y)$ since $\varepsilon>0$ was arbitrary in the \textbf{first claim}; and $X\subseteq Y+r$ for all $r>0$, so $X\subseteq\bigcap_{r>0}(Y+r)=\overbar{Y}$, yielding $\overbar{X}\subseteq\overbar{Y}$ (the opposite is derived analogously) in the \textbf{second claim}. For the \textbf{third claim}, denote the supremum with $S$ and take arbitrary $r>S$: $\bigcup\mathcal{B}=\bigcup_{B\in\mathcal{B}}B\subseteq\bigcup_{B\in\mathcal{B}}\bigcup_{A\sim B}(A+r)=\bigcup_{A\in\mathcal{A}}(A+r)=(\bigcup\mathcal{A})+r$ (analogously with the other direction) and the infimum of $H(\bigcup\mathcal{A},\bigcup\mathcal{B})$ is no greater than $S$. The \textbf{fourth claim}: $X\subseteq Y+r\Leftrightarrow\varphi(X)\subseteq\varphi(Y+r)=\varphi(Y)+r$ by F3.8 for $X,Y\subseteq E$ and $r>0$. The \textbf{fifth claim}: For any $0<a<b<H(X,Y)$ either $X\not\subseteq Y+b$ or $Y\not\subseteq X+b$; WLOG assume the former. We have $\overbar{Y+a}\subseteq Y+b$ by F3.7 and therefore $X\not\subseteq\overbar{Y+a}$ either, so $a$ is not in the set and the minimum is no lesser than $H(X,Y)$. $X\subseteq Y+r$ holds for all $r>H(X,Y)$, therefore by F3.7: $X\subseteq\bigcap_{r>H(X,Y)}(Y+r)=\overbar{Y+H(X,Y)}$ (analogously with the other direction) and the minimum is exactly $H(X,Y)$. The \textbf{sixth claim}: For any $v\in\setR^n$ we have $H(v+X,v+Y)=H(X,Y)$ by the third claim because a translation is an isometry. Then, $Z+r=Z+B(r)=B(r)+Z=\bigcup_{v\in B(r)}v+Z$ holds for $Z=X,Y$ so we can end by applying the second claim to $\mathcal{A}=\{v+X\;|\;v\in B(r)\}$ and $\mathcal{B}=\{v+Y\;|\;v\in B(r)\}$ with $v+X\sim v+Y$.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{F8} Let $(A_i)_{i\geqslant1}$ be a Cauchy sequence in $P(r)$ w.r.t. $H$ and $B_i=\bigcup_{j\geqslant i}A_j$ for all $i\geqslant1$. Let $\varepsilon_i=\sup\{H(A_j,A_k)\;|\;j,k\geqslant i\}$ for all $i\geqslant1$. It is obvious that $\lim_{i\to\infty}\varepsilon_i=0$. We have $H(A_i,B_i)=H(A_i,\bigcup_{j\geqslant i}A_j)\leqslant\varepsilon_i$ by F7.3 and it follows that $\lim_{i\to\infty}H(A_i,B_i)=0$. This means that $(B_i)_{i\geqslant1}$ is also Cauchy and it shares a limit, if it exists, with $(A_i)_{i\geqslant1}$. Let $C_i=B_i-r$ for all $i\geqslant1$ and $C=\bigcap_{i\geqslant1}C_i$. For every $i\geqslant1$, $B_i$ is $r$-fat as a union of $r$-fat sets, so $C_i+r=B_i$. For every $i\geqslant1$ we have: $C+r\subseteq C_i+r=B_i=\bigcup_{j\geqslant i}A_j\subseteq\overbar{A_i+\varepsilon_i}$ by F7.5. Then, for all $j\geqslant i$: $A_i\subseteq A_j+\varepsilon_i\subseteq B_j+\varepsilon_i=C_j+r+\varepsilon_i$. Take arbitrary $x\in A_i$. There exists some $y\in C_j$ such that $|x-y|<r+\varepsilon_i$ and $B[x;r+\varepsilon_i]\cap C_j\neq\varnothing$. By T8 we get $B[x;r+\varepsilon_i]\cap C\neq\varnothing$, i.e. there exists some $z\in C$ such that $|x-z|\leqslant r+\varepsilon_i$ and $x\in B[z;r+\varepsilon_i]\subseteq\overbar{C+r+\varepsilon_i}$. Since $x\in A_i$ was arbitrary, we got $A_i\subseteq\overbar{C+r+\varepsilon_i}$. Now by F7.5 we have shown $H(A_i,C+r)\leqslant\varepsilon_i$ which means that $(A_i)_{i\geqslant1}$ converges to $C+r$ w.r.t. $H$ and $C+r$ is $r$-fat indeed.
+	
+	%\hangindent0.8cm\hangafter1
+	%\Ptn{F9} Let $E$ be one such class and $X\in E$ arbitrary. To get $\bigcup E\in E$, we apply F7.3 to $\{X\}$ and $E$ with full relation: $H(X,\bigcup E)\leqslant\sup\{H(X,Y)\;|\;Y\in E\}=0$.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{FA} $X+r\subseteq\frac{T+r}{T}X$ for $X\in P_{2R-T}(\!\!R)$ and $R,T,r>0$. \textbf{Proof}: Assume the case $X=B(x;R)$ for now. From $X=B(x;R)\subseteq B(0;2R-T)$ we get $\{x\}=B(x;R)-R\subseteq B(0;2R-T)-R=B[0;R-T]$, i.e. $|x|\leqslant R-T$ and $T\leqslant R$. In order for $B(x;R+r)=X+r\subseteq\frac{T+R}{T}X=B(\frac{T+R}{T}x;\frac{T+R}{T}R)$ to hold, we need the "triangle" inequality $|\frac{T+R}{T}x-x|+(R+r)\leqslant\frac{T+r}{T}R$ to hold. Multiply both sides by $T$ and indeed: $|(T+R)x-Tx|+T(R+r)=R|x|+RT+Tr\leqslant R(R-T)+RT+Tr=R^2+Tr\leqslant RT+Tr=(R+r)T$. Now we apply this case to the general case $X\in P_{2R-T}(R)$: $X+r=\bigcup_{x\in X-R}(B(x;R)+r)\subseteq\bigcup_{x\in X-R}\frac{T+R}{T}B(x;R)=\frac{T+R}{T}\bigcup_{x\in X-R}B(x;R)=\frac{T+R}{T}X$, while the remaining case of $T>R$ is vacuously trivial.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{FB} $P^c_R(r)$ is injectively isometric to a closed set in $P_{R+2r}(r)$ w.r.t. both $H$ and $N$ for $R,r>0$ and this isometry commutes with the action of $\orth{n}$. \textbf{Proof}: The mapping we seek is $\varphi:P^c_R(r)\to P_{R+2r}(r):X\mapsto X\cap B(R+2r)$. It is already obvious by its definition that it commutes with the action of $\orth{n}$ and that it is injective. For its well-definedness we want to show that $\varphi(X)$ is $r$-fat (it is obviously in $G(R+2r)$) for every $X=\bigcup_{c\in X-r}B(c;r)\in P^c_R(r)$. The domain $B(R+2r)\setminus B[R]$ is in $\varphi(X)$ and is already $r$-fat. Any other point in $\varphi(X)$ is in $B(R)$ is contributed only by balls $B(c;r)\subseteq X$ with $|c|<R+r$ which are therefore $\subseteq B(R+2r)$ and consequently $\subseteq\varphi(X)$. We skip the isometry w.r.t. $N$ as it's easy. For the isometry w.r.t. $H$ we need to show $H(X,Y)\geqslant H(\varphi(X),\varphi(Y))$ for all $X,Y\in P^c_R(r)$ as the opposite already holds by F7.3 ($\mathcal{A}=\{X,B(R+2r)^c\}$ and $\mathcal{B}=\{Y,B(R+2r)^c\}$). For every $a>H(X,Y)$ we have: $\varphi(Y)\subseteq Y\subseteq X+a=(B(R+2r)^c\cup\varphi(X))+a=(B(R+2r)^c\cup(B(R+2r)\cap B[R]^c)\cup\varphi(X))+a=B[R+2r-a]^c\cup(B(R+2r+a)\cap B[R-a]^c)\cup(\varphi(X)+a)=B(R+2r+a)^c\cup(B(R+2r+a)\cap B[R+2r-a]^c)\cup(B(R+2r+a)\cap B[R-a]^c)\cup(\varphi(X)+a)=B(R+2r+a)^c\cup(B(R+2r+a)\cap(B[R+2r-a]^c\cup B[R-a]^c))\cup(\varphi(X)+a)=B(R+2r+a)^c\cup(B(R+2r+a)\cap B[R-a]^c)\cup(\varphi(X)+a)=B(R+2r+a)^c\cup((B(R+2r)\cap B[R]^c)+a)\cup(\varphi(X)+a)=B(R+2r+a)^c\cup(((B(R+2r)\cap B[R]^c)\cup\varphi(X))+a)=B(R+2r+a)^c\cup(\varphi(X)+a)$, but $\varphi(Y)\cap B(R+2r+a)^c=\varnothing$ so $\varphi(Y)\subseteq\varphi(X)+a$ (analogously with the other direction) and we get $H(\varphi(X),\varphi(Y))\leqslant a$. To show that the image is closed take arbitrary $X\in P_{R+2r}(r)$. If $B(R+2r)\cap B[R]^c\subseteq X$, then $X\cup B(R+2r)^c\in P^c_R(r)$ and $\varphi(X\cup B(R+2r)^c)=X$ so $X$ is in $\text{Im}(\varphi)$. Otherwise, there is some $x\in(B(R+2r)\cap B[R]^c)\setminus X$. Having a picture of the following helps. Let $c=(R+r)x/|x|$ and $d=(R+2r)x/|x|$. Since $R<|x|<R+2r$ and $|c|=R+r$ we see that $|x-c|<r$ and $x\in B(c;r)$, therefore $c\not\in X-r$. But $X-r$ is closed so there is some $\varepsilon>0$ such that $B(c;\varepsilon)\cap(X-r)=\varnothing$. Since $X-r\subseteq B[R+r]$ we have that $X-r\subseteq B[R+r]\setminus B(c;\varepsilon)$ and, by F3.4, $B(d;\sqrt{r^2+\varepsilon^2})\cap(X-r)=\varnothing$. It follows that $(B(d;\sqrt{r^2+\varepsilon^2})-r)\cap(X-r+r)=\varnothing$, i.e. $B(d;\sqrt{r^2+\varepsilon^2}-r)\cap X=\varnothing$. Let $u=\sqrt{r^2+\varepsilon^2}-r$. One consequence of the previous result is $H(\{d\},X)\geqslant u>0$. For every $Y\in\text{Im}(\varphi)$ we have $d\in\overbar{Y}$ and $H(Y,X)=H(\overbar{Y},X)\geqslant H(\{d\},X)$ by F7.1 and F7.3. Since $Y$ was arbitrary, we got $H(\text{Im}(\varphi),X)\geqslant u>0$ and $X$ is in the exterior of $\text{Im}(\varphi)$ w.r.t. $H$. It is in the exterior of $\text{Im}(\varphi)$ w.r.t. $N$ by uniform equivalence of $H$ and $N$ in $P_{R+2r}(r)$ which will be proven in F10 without the usage of FB.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{F9} Let's prove the \textbf{first claim} for the space $P_R(r)$. If $R<r$ the statement is true vacuously so we assume the opposite. Let $\varepsilon>0$ and, by total boundedness of $B[R-r]$, let $C\subseteq B(R)$ be a finite set such that $B[R-r]\subseteq C+r/2$. Let $X,Y\subseteq P_R(r)$ be such that $H(X,Y)<\varepsilon$ and define $K_c=(B(c;r/2)\cap(X-r))+r$ for each $c\in C$. We have $X-r=B[R-r]\cap(X-r)\subseteq(\bigcup_{c\in C}B(c;r/2))\cap(X-r)=\bigcup_{c\in C}K_c\subseteq X-r$ and $X-r=\bigcup_{c\in C}K_c$ since the ends coincide. Then, by F1.1, we have $X=X-r+r=\bigcup_{c\in C}(K_c+r)$. Finally, $|Y\setminus X|\leqslant|(X+\varepsilon)\setminus X|=|(\bigcup_{c\in C}(K_c+r+\varepsilon)\setminus(\bigcup_{c\in C}(K_c+r))|\leqslant|\bigcup_{c\in C}((K_c+r+\varepsilon)\setminus(K_c+r))|\leqslant\sum_{c\in C}|(K_c+r+\varepsilon)\setminus(K_c+r)|=\sum_{c\in C}|(K_c-c+r+\varepsilon)\setminus(K_c-c+r)|\leqslant\sum_{c\in C}|\frac{r+2\varepsilon}{r}(K_c-c+r)\setminus(K_c-c+r)|$. The last inequality here holds by FA. We continue with L1.4: $\sum_{c\in C}|\frac{r+2\varepsilon}{r}(K_c-c+r)\setminus(K_c-c+r)|=\frac{2\varepsilon}{r}\sum_{c\in C}|K_c-c+r|\leqslant\varepsilon\frac{2|C|}{r}\cdot|B(3r/2)|$. The case with $X$ and $Y$ swapping places is shown analogously and we got $N(X,Y)\leqslant\frac{4|C|}{r}\cdot|B(3r/2)|\cdot H(X,Y)$. For the opposite uniform continuity forget $C$ and $K_c$ and suppose that $H(X,Y)>\varepsilon$. WLOG we have $Y\not\subseteq X+\varepsilon$ so there exists some $c\in Y$ such that $d(c,X)\geqslant\varepsilon$, i.e. $B(c;\varepsilon)\subseteq X^c$. Since $Y$ is $r$-fat, by F4.1, there also exists some $d\in\setR^n$ such that $c\in B(d;r)\subseteq Y$. As it will be easy to verify by looking at a picture, we simply nonrigourosly state that if $\varepsilon<r$ and $m$ is a point on the line between $c$ and $d$ such that $|c-m|=\varepsilon/2$ then $B(m;\varepsilon/2)\subseteq B(c;\varepsilon)\cap B(d;r)$, i.e. this ball is in $Y\setminus X$ and $N(X,Y)\geqslant|Y\setminus X|\geqslant|B(\varepsilon/2)|$. At this point we have completed the proof of FB too and can immediately apply it to extend the first claim to the space $P^c_R(r)$. We move on to prove the \textbf{second claim} for the space $P_R(r)$. For its completeness it is enough to prove its closedness in $P(r)$ w.r.t. $H$, by F8. Take some $X\in P(r)\setminus P_R(r)$. By the definition of $P_R(r)$ there exists some $x\in X$ such that $|x|\geqslant R$, but $X$ is open as an $r$-fat set so for some $s>1$ we also have $sx\in X$. For every $Y\in P_R(r)$ we have $Y+(s-1)R\subseteq B(R)+(s-1)R=B(sR)\not\ni x$ and $H(X,Y)\geqslant(s-1)R$. We got $H(X,P_R(r))\geqslant(s-1)R>0$ since $Y$ was arbitrary and we have shown the completeness of $P_R(r)$. For its separability, take a countable set $C\subseteq B[R-r]$ that is dense in $B[R-r]$, it exists by L4.2. For arbitrary $X\in P_R(r)$ and $\varepsilon>0$, let $D=\{c\in C\;|\;d(c,X-r)<\varepsilon\}$. We have $X-r\subseteq D+\varepsilon$ and by the compactness of $X-r$ there exists a finite $A\subseteq D$ such that $X-r\subseteq A+\varepsilon$, while $A\subseteq D\subseteq X-r+\varepsilon$ held true by the definition of $D$. This means that $H(X-r,A)\leqslant\varepsilon$ and $H(X,A+r)\leqslant\varepsilon$ by F7.6. We have just shown that $\{A+r\;|\;A\subseteq C\text{ is finite}\,\}$ is dense in $P_R(r)$, while it is countable. Total boundedness follows immediatelly from separability and compactness is now a consequence of T11. By FB, completeness and compactness are properties of $P^c_R(r)$ too. The inverse of the isometry from FB maps a dense sequence in $P_{R+2r}(r)$ to a dense sequence in $P^c_R(r)$ and this completes the second claim. For the \textbf{third claim}, $\orth{n}\subseteq\text{Aff}(\setR^n)$ acts continuously on $P_R(r)\subseteq M$ and $P^c_R(r)\subseteq M^c$ by L9.4. That it is isometric follows from L9.1 and F7.4.
+	
+	\Ptn{F10} This immediately follows from F7.5 and the analysis of parameters (of fatness and boundedness).
+	
+	%\hangindent0.8cm\hangafter1
+	%\Ptn{F12} From $G\subseteq M$ it is obvious that $P(r)\cap G\subseteq P(r)\cap M$. For the opposite, let $X\in P(r)\cap M$. Let $a>0$ be the measure of balls with radius $r$ and $b<\infty$ the measure of $X$. There exists a natural number $m$ such that $ma>b$. Let's require $B(x_i;r)\subseteq X$ and $\lVert x_i\rVert>2r+\max_{j<i}\lVert x_j\rVert$. Using fininte dependent choice and the definition of $X$, we can choose these $x_i$, one by one, for $i=1,\ldots,m$. The requirement of $x_i$'s imply that the balls $B(x_i;r)$ are disjoint so that their union has measure $ma$, but it is also a subset of $X$, so the measure is no more than $b$, which is a contradiction.
+	
+	%\hangindent0.8cm\hangafter1
+	%\Ptn{F13} Take arbitrary $X\in M^c$. If $X+r\not\in G^c$, then $X+r-r\not\in G^c$ either and also $(X+r-r)^c=(X+r)^c+r\not\in G$. $(X+r)^c+r$ is $r$-fat so by F12 it follows $(X+r-r)^c=(X+r)^c+r\not\in M$, i.e. $X+r-r\not\in M^c$ and then $X\not\in M^c$ since $X\subseteq X+r-r$, but this is a contradiction.
+	
+	%\hangindent0.8cm\hangafter1
+	%\Ptn{M1} We simply derive: $\underset{i}{\sum}\alpha_i a_i+\underset{j}{\sum}\beta_j b_j=\frac{\sum_j\beta_j}{\beta}\underset{i}{\sum}\alpha_i a_i+\frac{\sum_i\alpha_i}{\alpha}\underset{j}{\sum}\beta_j b_j=\underset{i,j}{\sum}\frac{\alpha_i\beta_j}{\beta}a_i+\underset{i,j}{\sum}\frac{\alpha_i\beta_j}{\alpha}b_j=\underset{i,j}{\sum}\frac{\alpha_i\beta_j}{\alpha\beta}(\alpha a_i+\beta b_j)$. The coefficients $\frac{\alpha_i\beta_j}{\alpha\beta}$ are all positive and their sum is $1$ if so is true for the original $\alpha_i$ and $\beta_j$, therefore convexity follows.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{M1} The idea is to immitate the \textit{Layer cake} method. Assume $w\geqslant0$. We have: $\int_Xw(x)dx=|\text{ph}w\cap X\!\!\!\tms\,\setR|=|\text{ph}\pi_n(\text{ph}w\cap X\!\!\!\tms\,\setR)|=\int_{\setR}\pi_n(\text{ph}w\cap X\!\!\!\tms\,\setR)(h)dh$ and the same holds for $Y$ instead of $X$. The result will follow if $\pi_n(\text{ph}w\cap Y\!\!\!\tms\,\setR)\leqslant\pi_n(\text{ph}w\cap X\!\!\!\tms\,\setR)$ by L14.2. For $h\in\setR$ we have $\pi_n(\text{ph}w\cap X\!\!\!\tms\,\setR)(h)=|\{x\in\setR\;|\;w(x)\geqslant h\}\cap X|$. From spherical symmetry of $w$, there exists some $R\geqslant0$ such that $\{x\in\setR\;|\;w(x)\geqslant h\}=B(R)^c$. Therefore, $\pi_n(\text{ph}w\cap X\!\!\!\tms\,\setR)(h)=|B(R)^c\cap X|$ and the same holds for $Y$ instead of $X$. It is enough to show that $|B(R)^c\cap Y|\leqslant|B(R)^c\cap X|$ for any $R\geqslant0$. The case $r\leqslant R$ is trivial so assume the opposite. We have $|B(R)^c\cap X|=|X|-|B(R)\cap X|\geqslant|X|-|B(R)|=|Y|-|B(R)\cap Y|=|B(R)^c\cap Y|$, indeed. Now drop the assumption $w\geqslant$: $\int_Yw(x)dx=\int_Yw(x)-w(0)dx-w(0)|Y|\leqslant\int_Xw(x)-w(0)dx-w(0)|X|=\int_Xw(x)dx$.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{M2} By L12.2 and L12.3: $(x,y)\to f(y)\tms g(x-y)$ is in $L^1(\setR^n\tms\setR^n)$. Then, by L14.4: $y\mapsto\int_{\setR^n}f(y)g(x-y)dy$ is in $L^1(\setR^n)$, i.e. $f*g\in L^1(\setR^n)$. With $y=x-t$, by L14.3: $(f*g)(x)=\int_{\setR^n}f(t)g(x-t)dt=\int_{\setR^n}f(x-y)g(y)dy=(g*f)(x)$ and we got the \textbf{commutativity}. Let's introduce a $h\in L^1(\setR^n)$. We have: $((f*g)*h)(x)=\int_{\setR^n}(\int_{\setR^n}f(u)g(t-u)du)h(x-t)dt=\int_{\setR^n}\int_{\setR^n}f(u)g(t-u)h(x-t)dudt$. The last function is in $L^1(\setR^n)$ by L12.2 and L12.3, so by L14.5 we contine: $((f*g)*h)(x)=\int_{\setR^n}\int_{\setR^n}f(u)g(t-u)h(x-t)dtdu$. With $v=t-u$, by L14.3: $((f*g)*h)(x)=\int_{\setR^n}f(u)\int_{\setR^n}g(v)h(x-u-v)dvdu=\int_{\setR^n}f(u)(g*h)(x-u)du=(f*(g*h))(x)$ and we got the \textbf{associativity}. \textbf{Bilinearity} trivially follows from the linearity of the Lebesgue integral. The \textbf{second claim}: $\int_{\setR^n}(f*g)(x)dx=\int_{\setR^n}\int_{\setR^n}f(t)g(x-t)dtdx=\int_{\setR^n}f(t)\int_{\setR^n}g(x-t)dxdt=\int_{\setR^n}f(t)\int_{\setR^n}g(x)dxdt=\int_{\setR^n}f(t)dt\cdot\int_{\setR^n}g(x)dx$. The \textbf{third claim}: $\lVert f*g\rVert_1=\int_{\setR^n}|\int_{\setR^n}f(t)g(x-t)dt|dx\leqslant\int_{\setR^n}\int_{\setR^n}|f(t)|\cdot|g(x-t)|dtdx=\int_{\setR^n}(|f|\cdot|g|)(x)dx=\int_{\setR^n}|f(x)|dx\cdot\int_{\setR^n}|g(x)|dx=\lVert f\rVert_1\cdot\lVert g\rVert_1$. To finish the \textbf{first claim} and prove the continuity, let $\varepsilon>0$ and $\lVert f^\prime\rVert,\lVert g^\prime\rVert\leqslant\varepsilon$. Now: $\lVert(f+f^\prime)*(g+g^\prime)-f*g\rVert_1=\lVert f*g^\prime+f^\prime*g+f^\prime*g^\prime\rVert_1\leqslant\lVert f\rVert_1\cdot\varepsilon+\varepsilon\cdot\lVert g\rVert_1+\varepsilon\cdot\varepsilon$ and this value gets arbitrarily small as $\varepsilon$ approaches $0$.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{M3} Let $\lambda>0$. Since the group of translations in $\setR^n$ acts continuously on $L^1(\setR^n)$ by L12.3, there exists some $\kappa>0$ such that $|y|\leqslant\kappa$ implies $\int_{\setR^n}|f(x)-f(x-y)|dx\leqslant\lambda$. It is still true if we substitute $\kappa$ with $\delta=\min\{\lambda,\kappa\}$. Let $M=\int_{B(\delta)}g(x)dx$ and $h=\restr{g}{B(\delta)}$. We have $|1-M|\leqslant2\delta$ and then: $\int_{\setR^n}|(M\cdot f-h*f)(x)|dx=\int_{\setR^n}|M\cdot f(x)-\int_{B(\delta)}h(y)f(x-y)dy|dx=\int_{\setR^n}|\int_{B(\delta)}h(y)(f(x)-f(x-y))dy|dx\leqslant\int_{B(\delta)}M\int_{\setR^n}|f(y)-f(x-y)|dxdy\leqslant\lambda\int_{B(\delta)}h(y)dy\leqslant\lambda M\leqslant\lambda(1+2\delta)$. We can now derive: $\lVert f*g-f\rVert_1\leqslant\lVert f*(g-h)\rVert_1+\lVert f*h-M\cdot f\rVert_1+\lVert M\cdot f-f\rVert_1\leqslant\lVert f\rVert_1\cdot\int_{B(\delta)^c}|g(x)|dx+\lambda(1+2\delta)+\lVert f\rVert_1\cdot|1-M|\leqslant3\delta\lVert f\rVert_1+\lambda(1+2\delta)\leqslant\lambda(3\lVert f\rVert_1+1+2\lambda)$. The last expression, call it $J$, approaches $0$ as $\lambda\to0$. This means that for every $\varepsilon>0$ there is some $\lambda>0$ such that $J\leqslant\varepsilon$; likewise, there is some $\delta>0$ so that the constraints on $g$ described in the statement imply that $\lVert f*g-f\rVert_1\leqslant\varepsilon$ and we are done.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{M4} For the \textbf{first claim}, let $\xi\in\setR^n$ be arbitrary: $|\widehat{f}(\xi)|=|\int_{\setR^n}f(x)e^{-i\xi\cdot x}dx|\leqslant\int_{\setR^n}|f(x)e^{-i\xi\cdot x}|dx=\int_{\setR^n}|f(x)|dx=|\widehat{f}(0)|=\lVert f\rVert_1$. Since $\xi$ was arbitrary, we got $\lVert\widehat{f}\rVert_{\sup}\leqslant\lVert f\rVert_1$ and the norm of the Fourier transform is $1$, while its linearity is trivial. Its injectivity will be shown after the second claim. For the \textbf{second claim}, firstly: $\widehat{f*g}(\xi)=\int_{\setR^n}(f*g)(x)e^{-i\xi\cdot x}dx=\int_{\setR^n}(\int_{\setR^n}f(t)g(x-t)dt)e^{-i\xi\cdot x}dx=\int_{\setR^n}\int_{\setR^n}f(t)e^{-i\xi\cdot t}g(x-t)e^{-i\xi\cdot(x-t)}dtdx=\int_{\setR^n}f(t)e^{-i\xi\cdot t}\int_{\setR^n}g(x-t)e^{-i\xi\cdot(x-t)}dxdt=\int_{\setR^n}f(t)e^{-i\xi\cdot t}\int_{\setR^n}g(x)e^{-i\xi\cdot(x)}dxdt=\int_{\setR^n}g(x)e^{-i\xi\cdot(x)}dx\cdot\int_{\setR^n}f(t)e^{-i\xi\cdot t}dt=\widehat{g}(\xi)\widehat{f}(\xi)$. Then, for the second part: $\langle\widehat{f},g\rangle=\int_{\setR^n}(\int_{\setR^n}f(y)e^{-ix\cdot y}dy)g(x)dx=\int_{\setR^n}\int_{\setR^n}f(y)e^{-ix\cdot y}g(x)dydx=\int_{\setR^n}f(y)\int_{\setR^n}e^{-ix\cdot y}g(x)dxdy=\int_{\setR^n}f(y)\widehat{g}(x)dx=\langle f,\widehat{g}\rangle$. For the \textbf{injectivity} of the Fourier transform let $f_1,f_2\in L^1(\setR^n)$ such that $\lVert f_1-f_2\rVert_1>0$. Let $f=f_1-f_2$. By M3, for some $r>0$ we have: $\lVert f*\gamma_r-f\rVert_1<\lVert f\rVert_1$ where $\gamma_r(x)=\frac{r^n}{\sqrt{\pi^n}}e^{-rx\cdot rx}$. This means $f*\gamma_r\not\equiv0$, so for some $x\in\setR^n$ we have $\int_{\setR^n}f(y)e^{-r(x-y)\cdot r(x-y)}dy\neq0$. For $\beta_r(y)=(2r)^{-n}\pi^{-n/2}e^{-\frac{1}{4}\frac{y}{r}\cdot\frac{y}{r}}e^{i\xi x}$ it holds that $\widehat{\beta_r}(\xi)=\gamma_r(\xi-x)$, so by the second claim we have: $\int_{\setR^n}f(y)e^{-r(y-x)\cdot r(y-x)}dy\neq0\Rightarrow\int_{\setR^n}\widehat{f}(y)\beta_r(y)dy=\int_{\setR^n}f(y)\widehat{\beta_r}(y)dy=\int_{\setR^n}f(y)\gamma_r(y-x)dy\neq0$ so it cannot be that $\widehat{f}\equiv0$, i.e. $\widehat{f_1}-\widehat{f_2}\not\equiv0$. For the \textbf{third claim}, since $K$ is sequentially compact the sequence $(f_i)_{i\geqslant1}$ has at least one limit point. Assuming it doesn't converge, it has at least two limit points: $g_1,g_2\in K$ such that $\lVert g_1-g_2\rVert_1>0$. By injectivity of the Fourier transform, for some $\xi\in\setR^n$ we have that $\widehat{g_1}(\xi)\neq\widehat{g_2}(\xi)$. WLOG, let $\widehat{g_1}(\xi)=a$ and $\widehat{g_1}(\xi)=b=a+r$ for some $r>0$. For infinitely many indices $i$ it holds that $\lVert f_i-g_1\rVert_1<r/3$, i.e. $\widehat{f_i}(\xi)<a+r/3$. Similarly, for infinitely many indices $i$ it holds that $\widehat{f_i}(\xi)>b-r/3$. This prevents the sequence $(\widehat{f_i}(\xi))_{i\geqslant1}$ from converging and that's a contradiction. For the \textbf{fourth claim}, since $g$ is orthogonal, we have $\xi\cdot gx=g^{-1}\xi\cdot x$. Then: $\widehat{gf}=\int_{\setR^n}f(g^{-1}x)e^{-i\xi\cdot x}dx=\int_{\setR^n}f(x)e^{-i\xi\cdot gx}dx=\int_{\setR^n}f(x)e^{-ig^{-1}\xi\cdot x}d(x)=g\widehat{f}$. The forward direction of the \textbf{fifth claim} is obvious and if $f$ wasn't symmetric, then for some $g\in\orth{n}$ we have $gf\neq f$ and, by the injectivity of the Fourier transform, $g\widehat{f}=\widehat{gf}\neq\widehat{f}$ so $\widehat{f}$ isn't symmetric either.
+	
+	%\hangindent0.8cm\hangafter1
+	%\Ptn{P1} For the \textbf{first claim} we can prove its continuity at an arbitrary point $f\in C(K)$. Let $a$ and $b$ be the minimum and maximum of $f$ on $K$ and let $\varepsilon>0$. By T12 there is $\delta>0$ (we can impose $\delta\leqslant\varepsilon$) such that $|x-y|\leqslant\delta\Rightarrow|\phi(x)-\phi(y)|\leqslant\varepsilon$ holds for all $x,y\in [a-\varepsilon,b+\varepsilon]$. Take arbitrary $g\in C(K)$ with $\lVert f-g\rVert\leqslant\delta$. For every $p\in K$ we have $f(p)\in f(K)\subseteq [a,b]$ and $g(p)\in [f(p)-\delta,f(p)+\delta]\subseteq [a-\delta,b+\delta]\subseteq [a-\varepsilon,b+\varepsilon]$, therefore $|\phi(f(p))-\phi(g(p))|\leqslant\varepsilon$, i.e. $\lVert\phi\circ f-\phi\circ g\rVert\leqslant\varepsilon$ since $p$ was arbitrary. By H2.2, it follows that $|g^\phi-f^\phi|=|\int_K\phi(g(x))-\phi(f(x))dx|\leqslant\lVert\phi\circ g-\phi\circ f\rVert\leqslant\varepsilon$. For the \textbf{second claim} take distinct $f,g\in C(K)$ and convex coefficients $a$ and $b$ ($a,b>0$ and $a+b=1$). By the convexity of $\phi$, we have: $\lVert af+bg\rVert_\phi=\int_K\phi(af(x)+bg(x))dx\leqslant\int_Ka\phi(f(x))+b\phi(g(x))dx=a\lVert f\rVert_\phi+b\lVert g\rVert_\phi$. For the case of strict convexity, note that distinct funcitons $f$ and $g$ differ at some point $y$ and there we have that $\phi(af(y)+bg(y))<a\phi(f(y))+b\phi(g(y))$ because $\phi$ is strictly convex. This makes the inequality between integrals in the previous expression strict by H2.3 and we have proven strict convexity of $\phin{\cdot}$. The \textbf{definition} of $O^\phi$ doesn't depend on $f$ because of H2.4: $\int_K\phi(gf(x))dx=\int_K\phi(f(g^{-1}x))dx=\int_Kg\phi(f(x))dx=\int_K\phi(f(x))dx$. The continuity in the \textbf{third claim} follows directly from the first claim and T17 (with equivalence classes of $\rho$ being the orbits of $G$).
+	
+	%\hangindent0.8cm\hangafter1
+	%\Ptn{P2} For any $f\in O$, by P1 and G3.1, the matrix of the statement is equivalent to $(\forall\mathcal{G}\in\overbar{\conv(Gf)}/G)\;d(f,\mathcal{G})\geqslant\varepsilon\Rightarrow\lVert f^\phi-\mathcal{G}^\phi\rVert\geqslant\delta$. By the definition of the distance $d(f,\mathcal{G})$, this matrix follows from $(\forall h\in\overbar{\conv(Gf)})\;\lVert f-h\rVert\geqslant\varepsilon\Rightarrow\lVert f^\phi-h^\phi\rVert\geqslant\delta$. Let's prove that a $\delta>0$ which satisfies this exists for any given $\varepsilon>0$ and $f\in C(K)$. By P1.1 and the continuity of the norm of $C(K)$ it is enough for $\delta>0$ to satisfy this inner matrix for all $h\in\conv(Gf)$. \ldots
+	
+	%Take an arbitrary $h\in\conv(Gf)$: $h=\sum_{j=1}^ka_jg_jf$ where $(a_j)$ are convex coefficients and $g_j\in G$ for each $j$.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{P1} By G8.1 and G8, the whole sequence $(f_i)_{i\geqslant0}$ is in $\mathcal{E}=\mathcal{E}_\vop{(Gf_0)}\cap B[L]$ (where $L=\lVert f_0\rVert$), which is totally bounded and complete by T20.1 and T20.2. Then, by G5.2 (both ways, once for $(\mathcal{E},d)$ and once for $(\mathcal{E},d^G)$) and G6, the space $(\mathcal{E},d^G)$ is also totally bounded and complete. By T10, the sequence $(f_i)_{i\geqslant0}$ has at least one limit point and, by assuming it doesn't converge, it has at least 2 limit points: $a$ and $b$, $\delta=d(Ga,Gb)>0$. Let $\phi:C(K)\to C(K):f\mapsto\int_{K/G}\tau(f(x))dx$ for some Lip:$1$ and strictly convex $\tau:\setR\to\setR$ (for example $\tau(x)=\sqrt{1+x^2}$). These properties are passed to $\phi$: Lip:$1$ is passed trivially via H2.2 and by H2.4 and G3.1 we even have $\lVert\phi(a)-\phi(b)\rVert=\min_{g\in G}\lVert\phi(a)-\phi(gb)\rVert\leqslant\min_{g\in G}\lVert a-gb\rVert=d(a,Gb)=d(Ga,Gb)=d^G(a,b)$; for strict convexity let $a,b\in C(K)$ be distinct elements and $\alpha,\beta$ be positive convex coefficients: $\phi(\alpha a+\beta b)=\int_{K/G}\tau(\alpha a(x)+\beta b(x))dx<\int_{K/G}\alpha\tau(a(x))+\beta\tau(b(x))dx=\alpha\phi(a)+\beta\phi(b)$. Also, by G8.1 and T21.1 we have $\phi(f_i)\geqslant\phi(f_j)$ whenever $i\leqslant j$. By T21.2 (with $R=Ga$) there is $\rho>0$ such that $d^G(a,f)\geqslant\delta/3$ implies $\lVert\phi(a)-\phi(f)\rVert\geqslant\rho$ for $f\in\overbar{\cor(Ga)}$. Let $\varepsilon=\min\{\delta,\rho\}/3$. There are pairs of indices $i\leqslant j$ arbitrarily far away from $0$ such that (we'll call them \textit{critical}): $d^G(a,f_i)<\varepsilon$ and $d^G(b,f_j)<\varepsilon$. Fix one such pair. By G8.2: $H(\overbar{\cor(Ga)},\overbar{\cor(Gf_i)})\leqslant d(Ga,Gf_i)=d^G(a,f_i)<\varepsilon$, so (since $f_j\in\overbar{\cor(Gf_i)}$, by G8.1) there is some $h\in\overbar{\cor(Ga)}$ such that $d(h,f_j)<\varepsilon$. Then, $d^G(a,h)\geqslant d^G(a,b)-d^G(b,f_j)-d^G(f_j,h)>\delta-\delta/3-\delta/3=\delta/3$ implies $\lVert\phi(a)-\phi(h)\rVert\geqslant\rho$. Finally, $\lVert\phi(f_i)-\phi(f_j)\rVert\geqslant\lVert\phi(a)-\phi(h)\rVert-\lVert\phi(f_i)-\phi(a)\rVert-\lVert\phi(h)-\phi(f_j)\rVert\geqslant\rho-d^G(f_i,a)-d^G(h,f_j)>\rho/3$. By T20.4, for some $\kappa\in\Delta(K)$: $\phi(f_i)\in\mathcal{E}_\kappa$ for every $i$. This implies $\phi(f_i)-\phi(f_j)\in\mathcal{E}_{2|\kappa|}$ for every pair of indices $i,j$. By T20.5, there is some $\eta>0$ such that $\overbar{\conv\{f\in\mathcal{E}_{2|\kappa|}\;|\;f\geqslant0\,\land\,\lVert f\rVert\geqslant\rho/3\}}\subseteq\{f\in\mathcal{E}_{2|\kappa|}\;|\;f\geqslant0\,\land\,\lVert f\rVert\geqslant\eta\}$. Let $n\in\setN$ be such that $n\eta>2\lVert f_0\rVert$. We can choose a sequence of indices $i_1\leqslant j_1\leqslant i_2\leqslant j_2\leqslant\ldots\leqslant i_n\leqslant j_n$ in which every pair $i_k,j_k$ is critical. Then, for every $k$ we have $\phi(f_{i_k})\geqslant\phi(f_{j_k})\geqslant\phi(f_{i_{k+1}})$ and therefore $\lVert\phi(f_{i_k})-\phi(f_{i_{k+1}})\rVert\geqslant\lVert\phi(f_{i_k})-\phi(f_{j_k})\rVert\geqslant\rho/3$. We have $\lVert\phi(f_{i_1})-\phi(f_{j_n})\rVert=\big\lVert n\frac{\phi(f_{i_1})-\phi(f_{j_n})}{n}\big\rVert=n\Big\lVert\frac{(\phi(f_{i_1})-\phi(f_{i_2}))+(\phi(f_{i_2})-\phi(f_{i_3}))+\ldots+(\phi(f_{i_{n-1}})-\phi(f_{i_n}))+(\phi(f_{i_n})-\phi(f_{j_n}))}{n}\Big\rVert\geqslant n\eta>2\lVert f_0\rVert$ which contradicts $\lVert\phi(f_{i_1})-\phi(f_{j_n})\rVert\leqslant\lVert f_{i_1}-f_{j_n}\rVert\leqslant\lVert f_{i_1}\rVert+\lVert f_{j_n}\rVert\leqslant 2L=2\lVert f_0\rVert$.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{P2} The \textbf{first claim} holds true because of G8.1 and the fact that the composition of continuous mappings is continuous. The \textbf{second claim} follows directly from the definition of the Haar integral and H2.2. For the \textbf{third claim}, by P1, the sequence $(G\mu^nf)_{n\geqslant1}$ converges to some $O\in C(K)/G$, therefore it's totally bounded. By G5.2, The union of these orbits is totally bounded and by T10 the sequence $(\mu^nf)_{n\geqslant1}$ has a convergent subsequence since it is contained in this union. Denote this limit with $h$. Obviously, $h\in O$. If $h$ wasn't simple, by T21, we would have $\phi(\mu h)<\phi(h)$ for some $\phi$ as it was defined in the proof of P1. Since $\phi$ is continuous and $(\mu^nf)_{n\geqslant1}$ gets arbitrarily close to $h$, for some $n\geqslant1$ and $x\in K$ we still have $\phi(\mu^{n+1}f)(x)<\phi(h)(x)$. This contradicts $\phi(\mu^{n+1}f)\geqslant\phi(h)$ which is true because $(\phi(\mu^nf))_{n\geqslant1}$ is a nonincreasing sequence (as shown in the proof of P1) and $\phi$ is continuous. Therefore $h$ is simple and $O=\{h\}$. By G8.1 we also have $O\subseteq\overbar{\conv(Gf)}$ so $h$ is a simple element of $\overbar{\conv(Gf)}$, which is exactly $\int{K}{G}f(x)dx$ by H2. For the \textbf{second subdefinition}, we ought to show the continuity of $\mu^Ff$ and $\mu^F$. By T17.3, the mapping $y\mapsto f_y$ is continuous. After composing with $\mu$, such is $y\mapsto(\mu^Ff)_y$. Now by T17.3 again the continuity of $\mu^Ff$ follows. For the continuity of $\mu^F$ itself let $\rho:C(K\tms F)\tms F\to C(K):(f,y)\mapsto f_y$. By T17.3, $\rho$ is continuous iff $C(K\tms F)\tms K\tms F\to\setR:(f,x,y)\mapsto f(x,y)$ is continuous, which again by T17.3 is true iff $\text{id}_{C(K\tms F)}$ is continuous, which obviously is. The mapping $\mu\circ\rho$ is continuous as a composition of continuous mappings, so by T17.3 the mapping $C(K\tms F)\tms K\tms F:(f,x,y)\mapsto(\mu^Ff)_y(x)$ is continuous, which again by T17.3 yields the continuity of $\mu^F$.
+	
+	\hangindent0.8cm\hangafter1
+	\Ptn{P3} For the \textbf{first claim}, let $f\in C(K\tms F)$. By the hypothesis, for every $y\in F$ and $m\geqslant1$ the sequence $((g_n\mu_n\ldots\mu_mf)_y)_{n\geqslant m}=(g_n\mu_n\ldots\mu_m(f_y))_{n\geqslant m}$ converges in $C(K)$. It follows that the sequence $(g_n\mu_n\ldots\mu_mf)_{n\geqslant m}$ converges pointwise, which is by T20.3 enough because the sequence is contained in $\overbar{\conv(Gf)}\subseteq\mathcal{E}_\vop{(Gf)}$. Let's focus on the \textbf{second claim}. There is a definable $6$-ary predicate $F_1$ such that for every compact group $G$ acting continuouslt from the left on a compact space $K$, $\mu$ as in the statement, a dense sequence $p$ in $G$ and a function $f\in C(K)$: (1.) $F_1(G,K,p,\mu,f,g)$ implies that $(g_n)_{n\geqslant1}$ is a sequence in $G$ such that the sequence $(g_n\mu_n\ldots\mu_1f)_{n\geqslant1}$ converges in $C(K)$, and (2.) there is unique $g$ such that $F_1(G,K,p,\mu,f,g)$ is true. Let $f_n$ denote $\mu_n\ldots\mu_1f$ for every $n\geqslant1$. The sequence $(Gf_n)_{n\geqslant1}$ is Cauchy by P1 so the set $\{Gf_n\;|\;n\geqslant1\}$ is totally bounded. By G5.2, the union of this set (call it $U$) is totally bounded too and this union contains the sequence $(f_n)_{n\geqslant1}$, making it a totally bounded metric space. Now the formula from T10 defines a Cauchy subsequence of $(f_n)_{n\geqslant1}$, let it converge to $f_c\in C(K)$ (because $C(K)$ is complete). By G5.1 it also holds that $(Gf_n)_{n\geqslant1}$ converges to $Gf_c$. For every $n\geqslant1$ let $g_n$ be the first element in the sequence $p$ such that $d(g_nf_n,f_c)\leqslant d^G(f_n,f_c)+\frac{1}{n}$. The existence of $F_1$ is established. There is a definable $6$-ary predicate $F_2$ such that for every $G$, $K$, $\mu$ and $p$ as before and a finite family $\mathcal{F}$ of functions in $C(K)$: (1.) $F_2(G,K,p,\mu,\mathcal{F},g)$ implies that $(g_n)_{n\geqslant1}$ is a sequence in $G$ such that the sequence $(g_n\mu_n\ldots\mu_1f_i)_{n\geqslant1}$ converges in $C(K)$ for every $f_i\in\mathcal{F}$, and (2.) there is unique $g$ such that $F_2(G,K,p,\mu,\mathcal{F},g)$ is true. If $\mathcal{F}$ is given a discrete topology then it can be interpreted as an element of $C(K\!\tms\,\mathcal{F})$. We can naturally extend the action of $G$ to $K\!\tms\,\mathcal{F}$ and $C(K\!\tms\,\mathcal{F})$ and the domain of $\mu$'s to $C(K\!\tms\,\mathcal{F})$. All that is left to do is to apply $F_1$ to these upgraded objects and the existence of $F_2$ is established as well. There is a definable $6$-predicate $F_3$ such that for every $G$, $K$ and $\mu$ as in the statement, $p$ as before and $(f_n)_{n\geqslant1}$ a dense sequence in $C(K)$: (1.) $F_3(G,K,p,f,\mu,g)$ implies that the the sequence $(g_m\mu_m\ldots\mu_nh)_{m\geqslant n}$ converges in $C(K)$ for every $h\in C(K)$, and (2.) there is unique $g$ such that $F_3(G,K,p,f,\mu,g)$ is true. Let the sequence of pairs $(i_k,\sigma_k)_{k\geqslant1}$ enumerate the set $\{(i,\sigma)\in\setZ^2\;|\;i\geqslant1\,\land\,\sigma\geqslant0\}$ in a way with no free variables. For every $m\geqslant1$ let $\rho_m=\max_{k\leqslant m}\sigma_k$ and $g^m$ be defined by $F_2(G,K,p,(\mu_{\rho_m+1},\mu_{\rho_m+2},\ldots),\{\mu_{\rho_m}\ldots\mu_{\sigma_k+1}f_{i_k}\;|\;k\leqslant m\},g^m)$ but reindexed so it begins with index $\rho_m+1$. We use the convention where $\mu_a\ldots\mu_b$ is identity if $a<b$ and equals $\mu_a$ if $a=b$. Let $\lambda(k,m)=\lim_{t\to\infty}g^m_t\mu_t\ldots\mu_{\sigma_k+1}f_{i_k}$ for $k\leqslant m$. For a fixed $k$, all $\lambda(k,m)$ belong to a single orbit in $C(K)/G$ which is compact and, by T11.3, totally bounded ($*$). Let $s^0=(1,2,\ldots)$ be the usual enumeration of $\setN$. We proceed to build a sequence $(s^n)_{n\geqslant0}$ of increasing sequences in $\setN$ where each $s^n$ has the property that the limit $\lim_{s^n\ni x\to\infty}\lambda(k,x)$ exists for every $k\leqslant n$. To build $s^{n+1}$ from $s^n$, we substitute the $n$-th tail of $s^n$ ($s^n$ without the first $n$ elements) with its own subsequence (defined by T10, supported by $*$) such that $\lim_{s^{n+1}\ni x\to\infty}\lambda(n+1,x)$ exists. For each index $i$, the sequence $(s^n_i)_{n\geqslant0}$ is eventually constant; denote this constant with $c_i$. It is easy to notice that $c$ is a subsequence of every $s^n$, therefore $\lim_{c\ni x\to\infty}\lambda(k,x)$ exists for every $k$; denote this limit by $\lambda(k)$. Assuming $c$ is indexed from $0$, let $\gamma_0=0$ and, for every $n\geqslant1$, $\gamma_n>\gamma_{n-1}$ be the smallest integer such that $d(g^{c_n}_t\mu_t\ldots\mu_{\sigma_k+1}f_{i_k},\lambda(k,c_n))\leqslant\frac{1}{n}$ for all $k\leqslant c_n$ and $t\geqslant\gamma_n$ (notice that $\gamma_n>\rho_{c_n}$ is also required for all expressions to make sense); this $\gamma_n$ exists by the definition of $\lambda(k,c_n)$. Now let $g$ be a sequence in $G$ such that for every $n\geqslant1$ it coincides with $g^{c_n}$ on indices $\gamma_n$ through $\gamma_{n+1}-1$ and is equal to the starting element of $p$ on the rest of indices. We have defined some predicate $F_3$ that satisfies the second condition. To show that it satisfies the first condition, let $h\in C(K)$, $\sigma\geqslant0$ and $\varepsilon>0$ be arbitrary ($\sigma$ is integer and $\varepsilon$ is real). There exists some $k\geqslant1$ such that $\sigma_k=\sigma$ and $d(h,f_{i_k})\leqslant\frac{\varepsilon}{6}$. Then, there exists some $n\geqslant1$ such that $\frac{1}{n}<\frac{\varepsilon}{6}$, $k\leqslant c_n$ and, for all $m\geqslant n$, $d(\lambda(k,c_m),\lambda(k))\leqslant\frac{\varepsilon}{6}$. Now for every $t\geqslant\gamma_n$ there is some $m\geqslant n$ such that $\gamma_m\leqslant t<\gamma_{m+1}$ and we have: $d(g_t\mu_t\ldots\mu_{\sigma+1}h,\lambda(k))\leqslant d(g_t\mu_t\ldots\mu_{\sigma+1}h,g_t\mu_t\ldots\mu_{\sigma_k+1}f_{i_k})+d(g_t\mu_t\ldots\mu_{\sigma_k+1}f_{i_k},\lambda(k,c_m))+d(\lambda(k,c_m),\lambda(k))\leqslant d(h,f_{i_k})+\frac{1}{m}+\frac{\varepsilon}{6}\leqslant\frac{\varepsilon}{2}$. Now for arbitrary $t_1,t_2\geqslant\gamma_n$ it follows that $d(g_{t_1}\mu_{t_1}\ldots\mu_{\sigma+1}h,g_{t_2}\mu_{t_2}\ldots\mu_{\sigma+1}h)\leqslant d(g_{t_1}\mu_{t_1}\ldots\mu_{\sigma+1}h,\lambda(k))+d(\lambda(k),g_{t_2}\mu_{t_2}\ldots\mu_{\sigma+1}h)\leqslant\varepsilon$ and therefore the sequence $(g_t\mu_t\ldots\mu_{\sigma+1}h)_{t>\sigma}$ is Cauchy, i.e. convergent since $C(K)$ is complete. The formula $F_3$ defines the sought mapping $\mu\mapsto g$.
+	
+	%\hangindent0.8cm\hangafter1
+	%\Ptn{P3} Let $(f_i)_{i\geqslant1}$ be a dense sequence in $C(K)$. By P1, for every $i$ the sequence $(G\mu^nf_i)_{n\geqslant1}$ converges to some $O_i\in C(K)/G$, therefore it's totally bounded. By G5.2, The union of these orbits is totally bounded and by T10 the sequence $(\mu^nf_i)_{n\geqslant1}$ has a convergent subsequence since it is contained in this union. Therefore, the set of all limit points of this sequence, $L_i=\bigcap_{m\geqslant1}\overbar{\{\mu^nf_i\;|\;n\geqslant m\}}$, which is a closed subset of $O_i$, is nonempty. The preimage of $0\in C(K)$ under the continuous mapping $L_i\tms G\to C(K):(f,g)\mapsto f-g\mu f$ is closed (since $\{0\}$ is closed) and nonempty (for any two elements of $O_i$, not just $f$ and $\mu f$, there is an element of $G$ which sends one to the other). We can then project this set on $G$ and get a nonempty set which is also closed by T6. Denote this set with $R_i$. NOPE
+	
+	%\hangindent0.8cm\hangafter1
+	%\Ptn{P3} By P1, the sequence $(G\mu^nf)_{n\geqslant1}$ converges to some $O\in C(K)/G$, therefore it's totally bounded. By G5.2, The union of these orbits is totally bounded and by T10 the sequence $(\mu^nf)_{n\geqslant1}$ has a convergent subsequence since it is contained in this union. Denote this limit with $h$. Obviously, $h\in O$. If $h$ wasn't simple, by T21, we would have $\phi(\mu h)<\phi(h)$ for some $\phi$ as it was defined in the proof of P1. Since $\phi$ is continuous and $(\mu^nf)_{n\geqslant1}$ gets arbitrarily close to $h$, for some $n\geqslant1$ and $x\in K$ we still have $\phi(\mu^{n+1}f)(x)<\phi(h)(x)$. This contradicts $\phi(\mu^{n+1}f)\geqslant\phi(h)$ which is true because $(\phi(\mu^nf))_{n\geqslant1}$ is a nonincreasing sequence (as shown in the proof of P1) and $\phi$ is continuous. Therefore $h$ is simple and $O=\{h\}$. By G8.1 we also have $O\subseteq\overbar{\conv(Gf)}$ so $h$ is a simple element of $\overbar{\conv(Gf)}$, which is exactly $\int_Kf(x)dx$ by H2.
+	
+														%
+														%
+														%
+														%
+														%
+														%
+														%
+	
+	%	evo plana za P4 i nadalje (to je ono odavde)
+	
+	
+	%	P4:
+			% prvo kazemo da je slucaj dimL=0 trivijalan i da se nadalje pp da je dimL>=1; sve projekcije su u smislu L10 na L^perp
+	%	P4.x:
+			% ako je funkcija F lower [upper] semicont, onda postoji (do na (L^perp)^c) otvoreni [zatvoreni] simetrizovani skup cija je fja projekcije bas F; ti skupovi su merljivi u svakom kontekstu:
+			% za otvoreni slucaj, ovaj skup se moze predstaviti kao prebrojiva unija otvorenih valjaka; prvo se podgraf fje F predstavi kao prebrojiva unija otvorenih pravougaonika pa se svaki pretvori u valjak iste mere i onda se to sve lepo unira
+			% za zatvoreni skucaj, ovaj skup se moze predstaviti kao prebrojivi presek skupova koji se dobiju kada se na valjak dodaju sve tacke koje se vide sa jedne ili druge osnovice valjka kao kada bismo stajali na njima kao mali ljudi na velikom telu; slucno se ova tela prave kao u zatvorenom slucaju
+	%   P4.1:
+			% uzmemo X merljiv, jedan kompakt K iznutra, jedan otvoren U spolja da su oba po meri blizu iksu. kada projektujemo K dobijamo upper semicont. fju k, a kada porjektujemo U dobijamo lower semicont. fju u. takve su i fje k1=(1-eps)k i u1=(1+eps)u. kada uzmemo simetrizovane oblike iz P4.x za k1 i u1 dobijamo (do na (L^perp)^c) strogi podskup A i strogi nadskup B simetrizacije originalnog iksa, zato sto su k1 i u1 strogo manje i vece od projekcije iksa. ovi A i B se takodje razlikuju po meri od iksa za proizvoljno malo. za to koristimo L10. dakle i X i SLX su prikljesteni izmedju dva merljiva skupa i mere skupova u tim parovima su iste (iste mere za jedan par i iste mere za drugi par), zato vazi da je SLX merljiv i da ima istu meru kao X
+	%	P4.2:
+			% prvo se uzme otvoren nadskup U od X i kompaktan podskup K od Y koji su po meri njima blizu. onda su U, K, SLU i SLK merljivi u svakom kontekstu i moguce je dokazati nejednakost u svakom kontekstu (to je trivijalno). posle se koriscenjem L10 ovo produzi na cele U i K, a ne samo u kontekstima. posto U i K proizvoljno dobro aproksimiraju X i Y, ovo je kraj
+	%	P4.3:
+			% prvo lepo objasnimo da se tvrdjenje samo svodi na isti ovaj claim, samo sto je L=R^n, X ne mora biti merljiv, nejednakost je po meri a ne inkluzija, a n je uzeto takvo da se poklapa sa dimenzijom originalnog L, oznacimo to tvrdjenje sa (*):
+				% Denote the set $X$ in a context $c+L$ with $X_c$ - it is a subset of $\setR^{\text{dim}L}$ and as such can be passed to any other context. We will prove the inclusions w.r.t. each context $c+L$: $(S_LX+r)_c\subseteq(S_L(X+r))_c$ and $(S_LX-r)_c\supseteq(S_L(X-r))_c$. prvo pokazujemo ove nejednakosti u meri: $|(S_LX+r)_c|\leqslant|(S_L(X+r))_c|$ and $|(S_LX-r)_c|\geqslant|(S^*_L(X-r))_c|$, respectively. From $(X+r)_c=\bigcup_{|c^\prime-c|<r}\big(X_{c^\prime}+\sqrt{r^2-|c^\prime-c|^2}\big)$ it follows that $|(X+r)_c|\geqslant\sup_{|c^\prime-c|<r}\big|X_{c^\prime}+\sqrt{r^2-|c^\prime-c|^2}\big|$. Similarly, $(X-r)_c=((X^c+r)^c)_c=((X^c+r)_c)^c=\big(\bigcup_{|c^\prime-c|<r}\big((X^c)_{c^\prime}+\sqrt{r^2-|c^\prime-c|^2}\big)\big)^c=\bigcap_{|c^\prime-c|<r}\big((X^c)_{c^\prime}+\sqrt{r^2-|c^\prime-c|^2}\big)^c=\bigcap_{|c^\prime-c|<r}\big((X_{c^\prime})^c+\sqrt{r^2-|c^\prime-c|^2}\big)^c=\bigcap_{|c^\prime-c|<r}\big(X_{c^\prime}-\sqrt{r^2-|c^\prime-c|^2}\big)$ and $|(X-r)_c|\leqslant\inf_{|c^\prime-c|<r}\big|X_{c^\prime}-\sqrt{r^2-|c^\prime-c|^2}\big|$. If $X$ was $L$-symmetrized, i.e. $S_LX=X$, then all the sets in the union, intersection, supremum and infimum are balls themselves and the just stated inequalities become equalities. We now apply \textbf{(*)} with $m=\text{dim}L$ (together with L1.1) to get $|(S_LX+r)_c|=\sup_{|c^\prime-c|<r}\big|(S_LX)_{c^\prime}+\sqrt{r^2-|c^\prime-c|^2}\big|\leqslant\sup_{|c^\prime-c|<r}\big|X_{c^\prime}+\sqrt{r^2-|c^\prime-c|^2}\big|\leqslant|(X+r)_c|=|(S^*_L(X+r))_c|$ and $|(S_LX-r)_c|=\inf_{|c^\prime-c|<r}\big|(S_LX)_{c^\prime}-\sqrt{r^2-|c^\prime-c|^2}\big|\geqslant\inf_{|c^\prime-c|<r}\big|X_{c^\prime}-\sqrt{r^2-|c^\prime-c|^2}\big|\geqslant|(X-r)_c|=|(S^*_L(X-r))_c|$. sada pokazujemo da te nejednakosti po meri povlace trazene inklucije: prvo prva nejednakost. ako je u kontekstu mera levog skupa pozitivna, onda je u levom skupu to otvorena lopta dakle najmanja od svih lopti iste mere, pa ne brinemo za inkluziju. ako je u kontekstu mera levog skupa 0, onda je u tom istom kontekstu on i prazan (jer je otvoren), pa opet ne brinemo o inkluziji. sad ide druga nejednakost. ako je u kontekstu mera levog skupa pozitivna, onda je u levom skupu to zatvorena lopta dakle najmeva od svih lopti iste mere, pa ne brinemo za inkluziju. ako je u kontekstu mera levog skupa 0, onda je to tacka ili prazan skup. u slucaju da je tacka ne treba da brinemo o inkluziji, pa pp da je prazan skup. to znaci da je ta tacka (taj centar koji nedostaje) na distanci manjoj od r od SLX, pa za neko e>0 vazi da ni SLX-(r-e) ne sadrzi tu tacku. iz nejednakosti po meri, skupovi SL(X-(r-e)) i X-(r-e) idalje imaju meru 0 u tom kontekstu sto znaci da nemaju unutrasnjost, pa je X-r=(X-(r-e))-e prazan skup. dakle ako je u kontekstu levi skup prazan i desni je prazan.
+			% sada svodimo ono tvrdjenje (*) na isto to samo sto je X opet merljivo, nazovimo to (**). prva nejednakost: |SLX+r| <= |SLcl(X)+r| <= |SL(cl(X)+r)| = |SL(X+r)|. druga nejednakost: |SLX-r| >= |SLint(X)-r| >= |SL(int(X)-r)| = |SL(X-r)|. skupovi cl(X) i int(X) su merljivi.
+			% sad dokazujemo ono tvrdjenje (**) za dimenziju n=1. prvo prva nejednakost. ako je |X|=inf, onda nema sta, pa neka je |X| konacno. leva strana je |X|+2r. neka je c neka tacka na pravoj takva da sa obe strane postoje neke tacke skupa X. iduci od c u jednom ili drugom pravcu mozemo meriti komplement skupa X, te funkcije su Lip:1, idu od 0 do inf, pa u nekom trenutku postizu vrednost r-e (za proizvoljno e>0), neka su to tacke a i b. duzina intervala ab je |X|+2r-2e, a oba intervala ac i cb su celi u X+r, dakle |X+r|>=|X|+2r-2e. e je proizvoljno malo, pa sledi |X+r|>=|X|+2r. sada ide druga nejednakost. opet pp da je |X| konacno. ako je |X|<2r, onda je X-r prazan skup pa je nejednakost trivijalna. zato pp da je |X|>=2r. dokazujemo da je |X-r|<=|X|-2r. neka je na pravoj data funkcija koja meri skup X levo od trenutne tacke. ona je Lip:1 i ide od 0 do |X|. uzmimo da su a i b tacke gde ta funkcija dostize vrednosti r-e i r+e (za proizvoljno malo e>0). X-r je ceo u intervalu ab, pa je |X-r|<=|X|-2r+2e. e je proizvoljno i to je to.
+			% ovime smo dokazali P4.3 u potpunosti za slucaj dimL=1, sto je dovoljno za teoreme i lemu kada je dim(Li)=1 za svaki i. sada cemo koristiti te opravdane varijante tih tvrdjenja da dokazemo P4.3 u potpunosti. dakle treba dokazati (**) za sve n>=1. pp da postoji niz Li (sve dim 1) koji ispunjava uslov teoreme 2, oznacimo to sa (***) i dokazimo ga posle. uzmimo X iz M i primenimo niz operatora iz posledice teoreme 2. po P4.1 mere svih skupova tog niza su |X| i (po teoremi 2) taj niz konvergira po N ka lopti V td je |V|=|X|. neka je r>0 proizvoljno. posto je X iz M to postoji neko R takvo da je |X\B[R-r]|<|B(r)|. sada primenimo P4.2 na X i Y=B[R-r] i dobijemo da malopre spomenuta nejednakost vazi za sve skupove iz niza, a ne samo X. tada za sve te skupove Z iz niza vazi i Z-r <= B[R]. po teoremi 2, imamo i da taj niz konvergira ka V u H^c. po F10 (drugo tvrdjenje) vazi da i niz Z-r konvergira ka V-r (u H^c). po F9.1, ova konvergencija vazi i u N. po P4.3 mera zvakog sledeceg skupa u nizu Z-r je ne veca od prethodne, pa je mera limita (tj. |V-r|) ne veca od mere pocetnog (tj. |X-r|).
+			% ostaje dokazati jos (***)
+	
+	
+	%	slede stare verzije za P4 i nadalje
+	
+														%
+														%
+														%
+														%
+														%
+														%
+														%
+	
+	%\hangindent0.8cm\hangafter1
+	%\Ptn{P4} If $\text{dim}L=0$, the only $L$-symmetrization of $X$ is $X$ itself and all claims become trivial, so for the rest of the proof we assume $\text{dim}L\geqslant1$. When we say \textit{projection} throughout this proof, we refer to the object from L10 that projects onto $L^\perp$. A set is open in $(L^\perp)^c$ iff its projection is lower semicontinuous:
+	
+	%\hangindent0.8cm\hangafter1
+	%A set is closed in $(L^\perp)^c$ iff its projection is upper semicontinuous:
+	
+	%\hangindent0.8cm\hangafter1
+	%Keep in mind that the projection of a set and of its $L$-symmetrization are equal. For the \textbf{first claim} let $X\in M$ and $\varepsilon>0$ be arbitrary. Choose a compact set $K$ and an open set $U$ such that $K\subseteq X\subseteq U$ and $|U\setminus K|<\varepsilon$. Let $k$, $\xi$ and $u$ be the projections of $K$, $X$ and $U$. E
+	
+	%\hangindent0.8cm\hangafter1
+	%\Ptn{P4} If $\text{dim}L=0$, the only $L$-symmetrization of $X$ is $X$ itself and all claims become trivial, so for the rest of the proof we assume $\text{dim}L\geqslant1$. In similar fashion to L10, before the first claim we prove the \textbf{fourth claim}. The uniqueness of open $L$-symmetrization comes from the necessity of the $L$-symmetrization to be an open ball in each context, which is unique. By the definition, the union and the intersection of arbitrary family of $L$-symmetrizations of a set $X$ is again an $L$-symmetrizations of $X$, therefore the uniqueness of the smallest compact $L$-symmetrization is immediately if at least one compact $L$-symmetrization exists.
+	
+	%The uniqueness comes from the necessity of $Y$ (from the definition) to be an open ball in each context, which is unique. Then, the preservation of openness [compactness] is, just like in the proof of L10, due to the projection function (modified by rotation to capture measures over contexts) being lower [upper] semicontinuous.
+	
+	%The identity $|S^*_LX|=|X|$ follows from L10.1 and the fact that these two sets have the same projection. Now, for the \textbf{first claim}, an arbitrary measurable set $X$ can be pinched between a compact and an open set and, because of the previous identity and the fact that $L$-symmetrization preserves inclusion, so can $S_LX$, which by L5 is a definition of a measurable set. For the \textbf{second claim}, any two $L$-symmetrizations of a given set have the same closure, so by F7.1 they are at $H$ distance $0$. Similarly, they have the same projection (from L10) on $L^\perp$ so they are at $N$ distance $0$ by L10.1. This approves that we can talk about $S_LX$ as defined measurable sets and prove the \textbf{third claim}: the projection on $L^\perp$ of $S_LX\setminus S_LY$ is at every point not less that the projection on $L^\perp$ of $X\setminus Y$. Then, by L10.1, the stated inequality follows. The corollaries follows because $S_L\varnothing=\varnothing$ (and then we apply the inequality to $X$ and $Y=\varnothing$) and $N(X,Y)=|X\setminus Y|+|Y\setminus X|$. The \textbf{fifth claim} follows from the fact that any two $L$-symmetrizations have the same closure and the same interior and the fact that $S_LX+r$ and $S_LX-r$ depend only on the closure and interior of $S_LX$, respectively. Onto the \textbf{sixth claim}, here we only reduce the claim to the same claim where the value of $n$ is modified to satisfy $n=\text{dim}L$; we denote this modified claim with ($*$). Since ($*$) is trivial for $n=\text{dim}L=1$, the following reduction proves the case $\text{dim}L=1$ in full. Denote the set $X$ in a context $c+L$ with $X_c$ - it is a subset of $\setR^{\text{dim}L}$ and as such can be passed to any other context. We will prove the inclusions w.r.t. each context $c$: $(S_LX+r)_c\subseteq(S^*_L(X+r))_c$ and $(S_LX-r)_c\supseteq(S^*_L(X-r))_c$. All these four sets are concentric balls and so these two inclusions are equivalent to $|(S_LX+r)_c|\leqslant|(S^*_L(X+r))_c|$ and $|(S_LX-r)_c|\geqslant|(S^*_L(X-r))_c|$, respectively. From $(X+r)_c=\bigcup_{|c^\prime-c|<r}\big(X_{c^\prime}+\sqrt{r^2-|c^\prime-c|^2}\big)$ it follows that $|(X+r)_c|\geqslant\sup_{|c^\prime-c|<r}\big|X_{c^\prime}+\sqrt{r^2-|c^\prime-c|^2}\big|$. Similarly, $(X-r)_c=((X^c+r)^c)_c=((X^c+r)_c)^c=\big(\bigcup_{|c^\prime-c|<r}\big((X^c)_{c^\prime}+\sqrt{r^2-|c^\prime-c|^2}\big)\big)^c=\bigcap_{|c^\prime-c|<r}\big((X^c)_{c^\prime}+\sqrt{r^2-|c^\prime-c|^2}\big)^c=\bigcap_{|c^\prime-c|<r}\big((X_{c^\prime})^c+\sqrt{r^2-|c^\prime-c|^2}\big)^c=\bigcap_{|c^\prime-c|<r}\big(X_{c^\prime}-\sqrt{r^2-|c^\prime-c|^2}\big)$ and $|(X-r)_c|\leqslant\inf_{|c^\prime-c|<r}\big|X_{c^\prime}-\sqrt{r^2-|c^\prime-c|^2}\big|$. If $X$ was $L$-symmetrized, i.e. $S_LX=X$, then all the sets in the union, intersection, supremum and infimum are balls themselves and the just stated inequalities become equalities. We now apply \textbf{(*)} with $m=\text{dim}L$ (together with L1.1) to get $|(S_LX+r)_c|=\sup_{|c^\prime-c|<r}\big|(S_LX)_{c^\prime}+\sqrt{r^2-|c^\prime-c|^2}\big|\leqslant\sup_{|c^\prime-c|<r}\big|X_{c^\prime}+\sqrt{r^2-|c^\prime-c|^2}\big|\leqslant|(X+r)_c|=|(S^*_L(X+r))_c|$ and $|(S_LX-r)_c|=\inf_{|c^\prime-c|<r}\big|(S_LX)_{c^\prime}-\sqrt{r^2-|c^\prime-c|^2}\big|\geqslant\inf_{|c^\prime-c|<r}\big|X_{c^\prime}-\sqrt{r^2-|c^\prime-c|^2}\big|\geqslant|(X-r)_c|=|(S^*_L(X-r))_c|$.
+	
+	%\hangindent0.8cm\hangafter1
+	%\textbf{Important notice.} Theorems 1 and 2 will be proved using the full version of P4.6, while the currently proven version ($\text{dim}L=1$) provides enough foundation to show truth in case where $\text{dim}L_i=1$ for all $i$. This turns out to be enough for a complete proof of P4.6, which is given after the proof of Theorem 2.
+	
+	%\hangindent0.8cm\hangafter1
+	%\textbf{Theorem 1.} We are taking a sequence $(g_i)_{i\geqslant1}$ defined by P2 where we set $\mu_if=\int_{\setS^n/\Sigma_{L_i}}f(x)dx$. By the definition of the Haar integral and its property H2.2 these $\mu$'s have the required properties. Let $R\geqslant1$ and $\setD=\setS^n\tms[-R,R]$ with the pullback metric from a standard embedding into $\setR^{n+1}$. Let $\orth{n}$ act on $\setD$ by acting on the first coordinate in the standard manner and trivially on the second. For every $(v,h)\in\setD$ let $E_{v,h}\in C(B[R]):x\mapsto(\langle v,x\rangle-h)^+$; the mapping $(v,h)\mapsto E_{v,h}$ is Lip:$R$. For every $X\subseteq\mathcal{M}(B[R])$ let $f_X\in C(\setD):(v,h)\mapsto\int_XE_{v,h}(x)dx$. By L14.1 this $f_X$ is Lip:$R|B[R]|$ so it's indeed in $C(\setD)$. It is also nonnegative and satisfies $gf_X=f_{gX}$ for every $g\in\orth{n}$: $(gf_X)(v,h)=f_X(g^{-1}v,h)=\int_XE_{g^{-1}v,h}(x)dx=\int_X(\langle g^{-1}v,x\rangle-h)^+dx=\int_X(\langle v,gx\rangle-h)^+dx=\int_{gX}(\langle v,x\rangle-h)^+dx=\int_{gX}E_{v,h}(x)dx=f_{gX}(v,h)$ (we used L14.3 here). We proceed to show that for every linear subspace $L\leqslant\setR^n$ of positive dimension we have $f_{S_LX}\leqslant\int_{\setD/\Sigma_L}f_X(x)dx$:
+	
+	%\begin{vlenv}
+	%\vspace{3pt}
+	 %Before continuing, let's notice that $S_LX\subseteq B[R]$. Then, notice that combining M1 with L14.3 and L14.5 gives the inequality $\int_{S_LX}s(x)dx\leqslant\int_Xs(x)dx$ for every $X\in\mathcal{M}(\setR^n)$ and convex and $\Sigma_L$-invariant $s:\setR^n\to\setR$. We now show that for every $(v,h)\in\setD$ the function $s(x)=\big(\int_{D/\Sigma_L}E_{v^\prime,h^\prime}(x)d(v^\prime,h^\prime)\big)(v,h)$ has these properties. For convexity, let $x_1,x_2\in B[R]$ and $\alpha_1,\alpha_2$ be convex coefficients: $s\big(\sum_{i=1}^2\alpha_ix_i\big)=\big(\int_{D/\Sigma_L}E_{v^\prime,h^\prime}\big(\sum_{i=1}^2\alpha_ix_i\big)d(v^\prime,h^\prime)\big)(v,h)\leqslant\big(\int_{D/\Sigma_L}\sum_{i=1}^2\alpha_iE_{v^\prime,h^\prime}(x_i)d(v^\prime,h^\prime)\big)(v,h)=\big(\sum_{i=1}^2\alpha_i\int_{D/\Sigma_L}E_{v^\prime,h^\prime}(x_i)d(v^\prime,h^\prime)\big)(v,h)=\sum_{i=1}^2\alpha_i\big(\int_{D/\Sigma_L}E_{v^\prime,h^\prime}(x_i)d(v^\prime,h^\prime)\big)(v,h)=\sum_{i=1}^2\alpha_is(x_i)$, we used the convexity of $E$'s in the first step. For $\Sigma_L$-invariance, let $g\in\Sigma_L$: $(gs)(x)=\big(\int_{D/\Sigma_L}E_{v^\prime,h^\prime}(g^{-1}x)d(v^\prime,h^\prime)\big)(v,h)=\big(\int_{D/\Sigma_L}E_{gv^\prime,h^\prime}(x)d(v^\prime,h^\prime)\big)(v,h)=\big(\int_{D/\Sigma_L}E_{v^\prime,h^\prime}(x)d(v^\prime,h^\prime)\big)(v,h)$, we used H2.4 in the last step. Similarly, the function $f_{S_LX}$ is $\Sigma_L$-invariant. Take $g\in\Sigma_L$ and: $(gf_{S_LX})(v,h)=\int_{S_LX}E_{g^{-1}v,h}(x)dx=\int_{S_LX}E_{v,h}(gx)dx=\int_{gS_LX}E_{gv,h}(x)dx=\int_{S_LX}E_{gv,h}(x)dx=f_{S_LX}$. Finally, for every $(v,h)\in\setD$: $f_{S_LX}(v,h)=\big(\int_{\setD/\Sigma_L}f_{S_LX}(v^\prime,h^\prime)d(v^\prime,h^\prime)\big)(v,h)=\big(\int_{\setD/\Sigma_L}\int_{S_LX}E_{v^\prime,h^\prime}(x)dxd(v^\prime,h^\prime)\big)(v,h)=\int_{S_LX}\big(\int_{\setD/\Sigma_L}E_{v^\prime,h^\prime}(x)d(v^\prime,h^\prime)\big)(v,h)dx\leqslant\int_X\big(\int_{\setD/\Sigma_L}E_{v^\prime,h^\prime}(x)d(v^\prime,h^\prime)\big)(v,h)dx=\big(\int_{\setD/\Sigma_L}\int_XE_{v^\prime,h^\prime}(x)dxd(v^\prime,h^\prime)\big)(v,h)=\big(\int_{\setD/\Sigma_L}f_X(x)dx\big)(v,h)$.
+	%\end{vlenv}
+	
+	
+	%  ovaj sledeci pasus ne treba
+	
+	%		\hangindent0.8cm\hangafter1
+	%		Next, we need to show that for every $m\geqslant1$, $f_m\in C(\setD)$ and the sequence $(f_i)_{i>m}:$, $f_i=\int_{\setD/\Sigma_{L_i}}f_{i-1}(x)dx$, we have that the sequence $(g_if_i)_{i>m}$ converges in $C(\setD)$. For every set $S_t=\setS^n\tms\{t\}\subseteq\setD$, by H2.6: $\restr{f_i}{S_t}=\big(\int_{\setD/\Sigma_{L_i}}f_{i-1}(x)dx\big)\restr{}{S_t}=\int_{S_t/\Sigma_{L_i}}\big(\restr{f_{i-1}}{S_t}\big)(x)dx=\mu_n\big(\restr{f_{i-1}}{S_t}\big)$. Now by the definition of $g$'s, the sequence $\big(\restr{g_if_i}{S_t}\big)_{i>m}$ converges in $C(S_t)\cong C(\setS^n)$. These sets $S_t$ cover the whole $\setD$ so the sequence $\big(g_if_i)_{i>m}$ converges pointwise. All these functions are in $\mathcal{E}_\vop{(\orth{n}f_m)}$ so by T20.3 the sequence $\big(g_if_i)_{i>m}$ converges in $C(\setD)$.
+	
+	%\vspace{2pt}
+	
+	%\hangindent0.8cm\hangafter1
+	%Now let $m\geqslant1$, $X_{m-1}=X\in\mathcal{M}(B[R])$ and $X_i=S_{L_i}X_{i-1}$ for $i\geqslant m$. We proceed to show that the sequence $(g_if_{X_i})_{i\geqslant1}$ converges:
+	
+	%\begin{vlenv}
+	%For every $i\geqslant m$ set $f_i=f_{i,i}=f_{X_i}$ and for $j>i$ set $f_{j,i}=\int_{\setD/\Sigma_{L_j}}f_{j-1,i}(x)dx=\mu^{[-R,R]}_jf_{j-1,i}$. By P3.1, for every $i$, the sequence $(g_jf_{j,i})_{j\geqslant i}$ converges in $C(\setD)$, denote this limit with $f^i$. By the previous lemma we have $f_i=f_{S_{L_i}X_{i-1}}\leqslant\int_{\setD/\Sigma_{L_i}}f_{X_{i-1}}(x)dx=f_{i,i-1}$. By H2.3 this extends to $f_{j,i_1}\leqslant f_{j,i_2}$ whenever $j\geqslant i_1\geqslant i_2$. In the limit this means that $f^i\leqslant f^j$ if $i\geqslant j$. A nonincreasing sequence of nonnegative real numbers must converge and this means that the sequence $(f^i)_{i\geqslant m}$ converges pointwise. These functions are all in $\mathcal{E}_\lambda$ where $\lambda(x,y)=R|B[R]|\cdot d(x,y)$, so by T20.3 the sequence $(f^i)_{i\geqslant m}$ converges in $C(\setD)$, denote this limit with $f$. Finally we want to show that $(g_if_i)_{i\geqslant m}$ converges to $f$ in $C(\setD)$. Let $\varepsilon>0$ be arbitrary. Let $\delta$ be defined as in T20.5 (where we set $2\lambda$ for $\lambda$). We can impose $\delta\leqslant\varepsilon$. Now let $k\geqslant m$ be such that $d(f^i,f^k)<\delta$ for all $i\geqslant k$ (this implies $d(f,f^k)\leqslant\delta$). Both $f_{i,i}-f_{i,k}$ and $f^i-f^k$ are in $\mathcal{E}_{2\lambda}$, are nonnegative, and also $f^i-f^k\in\overbar{\conv\big(\orth{n}(f_{i,i}-f_{i,k})\big)}$. Then by T20.5, this implies $\lVert f_{i,i}-f_{i,k}\rVert\geqslant\varepsilon\Rightarrow\lVert f^i-f^k\rVert\geqslant\delta$. This consequence is false, so $\lVert f_{i,i}-f_{i,k}\rVert<\varepsilon$. There is some $t\geqslant k$ such that for all $i\geqslant t$: $d(f^k,g_if_{i,k})<\varepsilon$. Now for every $i\geqslant t$ we also have: $d(f,g_if_{i,i})\leqslant d(f,f^k)+d(f^k,g_if_{i,k})+d(f_{i,k},f_{i,i})<\delta+\varepsilon+\varepsilon\leqslant3\varepsilon$. It follows that $(g_if_{i,i})_{i\geqslant m}$ converges to $f$ since $3\varepsilon$ is arbitrarily small.
+	%\end{vlenv}
+	
+	%\hangindent0.8cm\hangafter1
+	%Now set $f^r_i=f_{X_i+r}$ for $i\geqslant m$ and $r\in\setR$, where for $X$ we only require $X\in M$. We have proved that $(g_if^r_i)_{i\geqslant m}$ converges for $r=0$ and bounded $X$. Now we proceed to show that it converges for all $r\in\setR$, where only for the purpose of things being well-defined we require $X$ to be bounded for $r\geqslant0$:
+	
+	%\begin{vlenv}
+	%\vspace{3pt}
+	%For $i\geqslant m$ set $f^r_{i,i}=f^r_i$ and for $j>i$ set $X^r_{j,i}=S_{L_j}\ldots S_{L_{i+1}}(X_i+r)$ and $f^r_{j,i}=f_{X^r_{j,i}}$. If $r\geqslant0$ and $X\subseteq B[R-r]$, then $X_i\in B[R-r]$ for every $i$ and $X^r_{j,i}\subseteq B[R]$ for every $i$ and $j$. If rather $r<0$, then for some $R>0$ we have $|X\setminus B(R-r)|\leqslant|B(r)|$ (and the same holds for any $X_i$ in place of $X$) and $X^r_{j,i}\subseteq B[R]$ for every $i$ and $j$. Therefore in both cases, for every $i\geqslant m$ by the previous lemma, the sequence $(g_jf^r_{j,i})_{j>i}$ converges in $C(\setD)$. Let $(v,h)\in\setD$ and $j>i\geqslant m$ be arbitrary. In the following 2 arguments we use P4.6. For $r\geqslant0$ we have: $f^r_{j,j}(v,h)=\int_{X_j+r}E_{v,h}(x)dx=\int_{X^r_{j,i}}E_{v,h}(x)dx-\int_{X^r_{j,i}\setminus(X_j+r)}E_{v,h}(x)dx\geqslant f^r_{j,i}(v,h)-\lVert E_{v,h}\rVert_{\sup}|X^r_{j,i}\setminus(X_j+r)|\geqslant f^r_{j,i}(v,h)-2R(|X_i+r|-|X_j+r|)$, while $f^r_{j,j}(v,h)\leqslant f^r_{j,i}(v,h)$ is apparent after the second equality from before. Similarly, for $r<0$ we have: $f^r_{j,j}(v,h)=\int_{X_j+r}E_{v,h}(x)dx=\int_{X^r_{j,i}}E_{v,h}(x)dx+\int_{(X_j+r)\setminus X^r_{j,i}}E_{v,h}(x)dx\leqslant f^r_{j,i}(v,h)+\lVert E_{v,h}\rVert_{\sup}|(X_j+r)\setminus X^r_{j,i}|\leqslant f^r_{j,i}(v,h)+2R(|X_j+r|-|X_i+r|)$ and $f^r_{j,j}(v,h)\geqslant f^r_{j,i}(v,h)$. In any case, we have $d(f^r_{j,i},f^r_{j,j})\leqslant 2R\big||X_i+r|-|X_j+r|\big|$ since $(v,h)$ was arbitrary. Now let $\varepsilon>0$ be arbitrary. By P4.6, the sequence $(|X_i+r|)_{i\geqslant m}$ is monotone and inside $(0,|B[R]|)$, thus convergent. For some $i\geqslant m$, we have $\big||X_j+r|-|X_k+r|\big|\leqslant\frac{\varepsilon}{2R}$ for all $j,k\geqslant i$. The sequence $(g_jf^r_{j,i})_{j>i}$ is also convergent, so for some $j>i$ we have $d(g_kf^r_{k,i},g_lf^r_{l,i})\leqslant\varepsilon$ for all $k,l\geqslant j$. Also for all $k,l\geqslant j$: $d(g_kf^r_{k,k},g_lf^r_{l,l})\leqslant d(g_kf^r_{k,k},g_kf^r_{k,i})+d(g_kf^r_{k,i},g_lf^r_{l,i})+d(g_lf^r_{l,i},g_lf^r_{l,l})\leqslant 2R\big||X_k+r|-|X_i+r|\big|+\varepsilon+2R\big||X_l+r|-|X_i+r|\big|\leqslant3\varepsilon$. This makes the sequence $(g_if^r_i)_{i\geqslant m}$ Cauchy since $3\varepsilon$ is arbitrarily small.
+	%\end{vlenv}
+	
+	%\hangindent0.8cm\hangafter1
+	%Now let $X,r,R$ all $f^r_i$ be in the same relation as in the last lemma, where $r$ is understood as a parameter - a positive parameter if $X$ is bounded (case I) and a negative parameter with no such restriction (case II). A direct calculation proves: $\widehat{g_iX_i+r}(w)=g_i\widehat{X_i+r}(w)=e^{-i|w|R}|X_i+r|+i|w|e^{i|w|R}(g_if^r_i)\big(\frac{w}{|w|},-R\big)-|w|^2\int_{-R}^Re^{-i|w|R}(g_if^r_i)\big(\frac{w}{|w|},t\big)dt$ for all $i\geqslant m$ ($i$ in the exponent is the imaginary unit, not the index). This means that $(\widehat{g_iX_i+r})_{i\geqslant m}$ converges pointwise since $(g_if^r_i)_{i\geqslant m}$ converges uniformly. By M4.3 and F9.2, since $g_iX_i+r\in P_{R+r}(r)$ in case I and $(g_iX_i+r)^c\in P^c_{R+r}(r)$ in case II, the sequence $g_iX_i+r$ converges w.r.t. $N$ and $H$ in case I and w.r.t $N$ and $H^c$ in case II. This limit takes the form $Y+r$ and by F9 it can be uniquely defined; denote it with $Y_r$. By F11, in case I, for any $a,b>0$ we have that $(g_iX_i+a+b)_{i\geqslant m}$ converges to $Y_a+b$, i.e. $Y_{a+b}=Y_a+b$. Similarly, in case II, we get $Y_{-a-b}=Y_{-a}-b$. F6 now defines a compact set $Y_+$ (in case I) and an open set $Y_-$ (in case II) such that $Y_++r=Y_r$ and $Y_--r=Y_{-r}$ for any $r>0$. We have that $(g_iX_i)_{i\geqslant m}$ converges to $Y_+$ w.r.t. $H$ in case I because $H(g_iX_i,Y_+)\leqslant H(g_iX_i,g_iX_i+r)+H(g_iX_i+r,Y_++r)+H(Y_++r,Y_+)\leqslant H(g_iX_i+r,Y_++r)+2r$ for any $r>0$: we now choose sufficiently samll $r>0$, then sufficiently big $i$ so that both final summands are arbitrarily small. Similarly, in case II, $(g_iX_i)_{i\geqslant m}$ converges to $Y_-$ w.r.t. $H^c$: $H^c(g_iX_i,Y_-)=H((g_iX_i)^c,Y_-^c)\leqslant H((g_iX_i)^c,(g_iX_i)^c+r)+H((g_iX_i)^c+r,Y_-^c+r)+H(Y_-^c+r,Y_-^c)\leqslant H((g_iX_i)^c+r,Y_-^c+r)+2r=H^c(g_iX_i-r,Y_{-r})+2r$ for any $r>0$. We an again make this value arbitrarily small for sufficiently big $i$ because $(g_iX_i-r)_{i\geqslant m}$ converges to $Y_{-r}$ w.r.t. $H^c$. If, additionally, $X$ was compact in case I and open in case II, then $(g_iX_i)_{i\geqslant m}$ converges to $Y_+$, resp. $Y_-$, w.r.t. $N$ too; we proceed to show this. Let $\varepsilon>0$ be arbitrary. In case I, by L6, for sufficiently small $r>0$ we have $|Y_r|-|Y_+|\leqslant\varepsilon$, $|X+r|-|X|\leqslant\varepsilon$ then, by P4.3 and P4.6, $|X_i+r|-|X_i|\leqslant\varepsilon$. For sufficiently big $i$, since $(gX_i+r)_{i\geqslant m}$ converges to $Y_r$ w.r.t. $N$ (by F9.1), we have $N(g_iX_i+r,Y_r)\leqslant\varepsilon$. Together, for the same $i$'s: $N(g_iX_i,Y_+)\leqslant N(g_iX_i,g_iX_i+r)+N(g_iX_i+r,Y_r)+N(Y_r,Y_+)\leqslant3\varepsilon$. Similarly in case II, by L6, for sufficiently small $r>0$ we have $|Y_-|-|Y_{-r}|\leqslant\varepsilon$, $|X|-|X-r|\leqslant\varepsilon$ then, by P4.3 and P4.6, $|X_i|-|X_i-r|\leqslant\varepsilon$. For sufficiently big $i$, since $(g_iX_i-r)_{i\geqslant m}$ converges to $Y_{-r}$ w.r.t. $N$ (by F9.1), we have $N(g_iX_i-r,Y_{-r})\leqslant\varepsilon$. Together, for the same $i$'s: $N(g_iX_i,Y_-)\leqslant N(g_iX_i,g_iX_i-r)+N(g_iX_i-r,Y_{-r})+N(Y_{-r},Y_-)\leqslant3\varepsilon$. To summarize, we have constructed a mapping $T_1$ (in case I) which maps a bounded $X$ to a compact $Y$ such that $(g_iX_i)_{i\geqslant m}$ converges to $Y$ w.r.t. $H$ and, if $X$ was compact, w.r.t. $N$. We have also constructed a mapping $T_2$ (in case II) which maps any $X$ to an open $Y$ such that $(g_iX_i)_{i\geqslant m}$ converges to $Y$ w.r.t. $H^c$ and, if $X$ was open, w.r.t. $N$. In the rest of the proof we show that the mapping $X\mapsto\bigcup_FT_1(F)$, where $F$ iterates over compact subsets of $X$, is the one we seek in the theorem:
+	
+	%\begin{vlenv}
+	%\vspace{3pt}
+	%\ldots
+	%\end{vlenv}
+	
+	\hangindent0cm\hangafter0
+}
+\end{document}
+

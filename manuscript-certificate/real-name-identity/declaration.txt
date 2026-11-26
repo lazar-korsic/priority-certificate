@@ -1,0 +1,2 @@
+My real name is Lazar Korsić and I am the person whose certificate you are reviewing right now.
+Also, I am the person who published the paper "Convergence of sequences of subspace symmetrizations up to rotations", available on `https://zenodo.org/records/24390591`.
